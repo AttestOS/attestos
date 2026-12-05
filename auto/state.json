@@ -31,7 +31,7 @@
   "promo-plans-saas": 2,
   "contact-form-spam": 2,
   "headless-browsers": 4,
-  "siteverify-errors": 3,
+  "siteverify-errors": 4,
   "promo-robots-check": 2,
   "gift-card-abuse": 4,
   "promo-agentpass": 2,
@@ -4190,14 +4190,38 @@
    "topic": "at://did:plc:nfe",
    "due": "",
    "ok": true
+  },
+  {
+   "ts": "2026-12-05T12:23:18+00:00",
+   "kind": "value",
+   "platform": "nostrnote",
+   "topic": "siteverify-errors",
+   "due": "",
+   "ok": true,
+   "live": true,
+   "img": "https://attestos-edge.proofhand.workers.dev/api/press/img/ae4b510dd24094a2f43972c2fc3e3d26534acea3f0ea04d575929de5487e7e25.png",
+   "img_src": "card",
+   "img_ok": true
+  },
+  {
+   "ts": "2026-12-05T12:23:31+00:00",
+   "kind": "value",
+   "platform": "discord",
+   "topic": "siteverify-errors",
+   "due": "",
+   "ok": true,
+   "live": true,
+   "img": "https://attestos-edge.proofhand.workers.dev/api/press/img/9f8907e1683d9fe337f1b833beccabdbffebbfeae47da864e7fc97c5e2b12f69.png",
+   "img_src": "card",
+   "img_ok": true
   }
  ],
  "channel_last": {
   "nostr30023": "2026-12-03T12:33:37+00:00",
-  "discord": "2026-12-05T12:20:40+00:00",
+  "discord": "2026-12-05T12:23:31+00:00",
   "bsky": "2026-12-05T12:21:21+00:00",
   "mastodon": "2026-12-05T12:21:22+00:00",
-  "nostrnote": "2026-12-05T12:20:26+00:00",
+  "nostrnote": "2026-12-05T12:23:18+00:00",
   "whop_public": "2026-12-05T12:21:20+00:00",
   "pinterest": "2026-12-05T12:21:21+00:00",
   "tumblr": "2026-12-05T12:21:02+00:00",
@@ -4572,9 +4596,9 @@
   },
   "2026-12-05": {
    "bsky": 3,
-   "nostrnote": 2,
+   "nostrnote": 3,
    "mastodon": 3,
-   "discord": 2,
+   "discord": 3,
    "whop_private": 1,
    "pinterest": 3,
    "tumblr": 2,
@@ -4605,7 +4629,7 @@
   "2026-12-02": 1,
   "2026-12-03": 1,
   "2026-12-04": 1,
-  "2026-12-05": 1
+  "2026-12-05": 2
  },
  "used_ts": {
   "store-abuse-map": "2026-11-07T19:23:36+00:00",
@@ -4639,7 +4663,7 @@
   "promo-plans-saas": "2026-11-25T18:25:04+00:00",
   "contact-form-spam": "2026-11-26T11:03:13+00:00",
   "headless-browsers": "2026-11-29T18:40:48+00:00",
-  "siteverify-errors": "2026-11-28T18:14:14+00:00",
+  "siteverify-errors": "2026-12-05T12:23:31+00:00",
   "promo-robots-check": "2026-11-26T11:04:14+00:00",
   "gift-card-abuse": "2026-11-30T23:22:16+00:00",
   "promo-agentpass": "2026-11-27T19:27:57+00:00",

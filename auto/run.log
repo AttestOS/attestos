@@ -1339,3 +1339,9 @@
 {"ts": "2026-12-05T12:21:53+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "reply", "channel": "bsky"}
 {"ts": "2026-12-05T12:21:53+00:00", "ev": "reply_sent", "platform": "bsky", "target": "at://did:plc:nfe"}
 {"ts": "2026-12-05T12:21:54+00:00", "ev": "rail_alert_sent", "status": 200, "rails": ["tumblr", "whop_private"]}
+{"ts": "2026-12-05T12:23:10+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "value", "channel": "nostrnote"}
+{"ts": "2026-12-05T12:23:10+00:00", "ev": "rejected", "channel": "nostrnote", "topic": "siteverify-errors", "attempt": 1, "problems": ["nostrnote: 323 chars over 300"]}
+{"ts": "2026-12-05T12:23:12+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "value", "channel": "nostrnote"}
+{"ts": "2026-12-05T12:23:18+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "value", "channel": "discord"}
+{"ts": "2026-12-05T12:23:31+00:00", "ev": "published", "channel": "nostrnote", "topic": "siteverify-errors", "live": true}
+{"ts": "2026-12-05T12:23:31+00:00", "ev": "published", "channel": "discord", "topic": "siteverify-errors", "live": true}
