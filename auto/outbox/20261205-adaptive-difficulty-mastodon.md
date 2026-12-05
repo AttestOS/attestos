@@ -1,0 +1,7 @@
+# Raise the cost only when traffic surges
+
+channel: mastodon
+kind: value
+
+Fixed difficulty is either annoying or too weak. Measure normal solves per minute, add work when rate jumps, and drop back when calm. This adaptive approach raises the cost only when traffic surges, making it harder for abusers without frustrating genuine users.
+#ServerSideVerification #AdaptiveDifficulty #ProofOfWork
