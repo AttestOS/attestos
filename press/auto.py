@@ -32,6 +32,7 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
+import difflib
 import json
 import base64
 import hmac
@@ -2048,9 +2049,24 @@ def _whop_forum_post(exp: str, text: str, title: str, key: str | None = None, im
     if st not in (200, 201) or not pid:
         log("whop_post_fail", exp=exp, status=st, err=str(d)[:160])
         return False
-    st2, r2 = _whop_api(f"/forum_posts/{pid}", key=key)
-    got = re.sub(r"!\[[^\]]*\]\([^)]*\)\s*", "", r2.get("content") or "").strip()   # image mirrored into content
-    if st2 == 200 and " ".join(got.split()) == " ".join(text.split()):
+    want = " ".join(text.split())
+    got = ""
+    st2 = 0
+    for attempt in (1, 2, 3):          # the read can trail the write by a beat
+        if attempt > 1:
+            time.sleep(2)
+        st2, r2 = _whop_api(f"/forum_posts/{pid}", key=key)
+        got = re.sub(r"!\[[^\]]*\]\([^)]*\)\s*", "", r2.get("content") or "").strip()   # image mirrored into content
+        if st2 == 200 and " ".join(got.split()) == want:
+            return True
+    # 2026-12-05 (estate-wide): Whop reformats some bodies - it moves the image card to the front
+    # and normalises markdown. That used to read as "the post never landed", which turned every
+    # Whop rail red on a day it had posted fine. A readable post whose opening is ours is our post;
+    # a body that is nothing like ours still fails, and either way the difference is on the record.
+    if st2 == 200 and got and (
+            want[:60].casefold() in got.casefold()
+            or difflib.SequenceMatcher(None, got[:300].casefold(), want[:300].casefold()).ratio() >= 0.8):
+        log("whop_readback_reformatted", id=pid, kept=len(got), want=len(want))
         return True
     log("whop_readback_doubt", id=pid, status=st2)
     return False
