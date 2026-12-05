@@ -1808,6 +1808,21 @@ def _oauth1_header(method: str, url: str, params: dict, ck: str, cs: str,
     return "OAuth " + ", ".join(f'{q(k)}="{q(v)}"' for k, v in sorted(oauth.items()))
 
 
+class RailAuthError(RuntimeError):
+    """A rail's credentials were rejected by the platform (401/403). No amount of retrying fixes
+    this: the token has to be re-minted by its owner, so the rail must be parked and the human
+    told once a day, not knocked on twice a run (tumblr, 2026-11-16..12-05)."""
+
+
+LAST_ERR: dict = {}
+
+
+def _note_err(msg: object) -> None:
+    """Remember why the last publish call failed. Publish records used to carry ok=False and
+    err=None, so the ledger could not say what went wrong; the reason only lived in run.log."""
+    LAST_ERR["msg"] = str(msg)[:220]
+
+
 def pub_tumblr(text: str, img: dict | None = None, tags: list | None = None) -> bool:
     """Posts to the AttestOS Tumblr blog. Plain text post (Tumblr's own limit is far above our
     3000-char cap), plus the card as an inline image when the Worker has one, plus up to three
@@ -1843,7 +1858,14 @@ def pub_tumblr(text: str, img: dict | None = None, tags: list | None = None) -> 
             d = json.loads(r.read() or b"{}")
             ok = r.status in (200, 201) and bool((d.get("response") or {}).get("id"))
     except urllib.error.HTTPError as e:
-        log("publish_error", platform="tumblr", err=e.read()[:220].decode("utf-8", "ignore"))
+        raw = e.read()[:220].decode("utf-8", "ignore")
+        log("publish_error", platform="tumblr", err=raw)
+        _note_err(raw)
+        # 2026-12-05: every attempt since 2026-11-16 has been {"status":401,"code":1009,
+        # "Unable to authorize"} - the OAuth1 token pair was revoked (Tumblr drops tokens on a
+        # password change), not the signature. Posting again cannot fix it.
+        if e.code in (401, 403) or '"code":1009' in raw or "Unable to authorize" in raw:
+            raise RailAuthError(f"tumblr auth rejected: HTTP {e.code} {raw[:120]}") from None
         return False
     except Exception as e:  # noqa: BLE001
         log("publish_error", platform="tumblr", err=repr(e)[:160])
@@ -1852,6 +1874,7 @@ def pub_tumblr(text: str, img: dict | None = None, tags: list | None = None) -> 
         img["attached"] = bool((img or {}).get("url"))
     if not ok:
         log("publish_error", platform="tumblr", err=str(d)[:160])
+        _note_err(d)
     return ok
 
 
@@ -2273,6 +2296,7 @@ def publish(st: dict, job: dict, texts: dict[str, str], live: bool, draft_longfo
         dc[ch] = dc.get(ch, 0) + 1
         st["channel_last"][ch] = now().isoformat(timespec="seconds")  # cooldown applies to the plan, live or dry
         (adir / f"{slug}-{ch}.md").write_text(f"# {t['title']}\n\nchannel: {ch}\nkind: {kind}\n\n{text}\n")
+        LAST_ERR.pop("msg", None)
         rec = {"ts": now().isoformat(timespec="seconds"), "kind": kind, "platform": ch,
                "topic": t["id"], "due": job.get("due", {}).get(ch, ""), "ok": False, "live": live}
         ckind = ckind_fin
@@ -2321,7 +2345,17 @@ def publish(st: dict, job: dict, texts: dict[str, str], live: bool, draft_longfo
                     rec["ok"] = pub_whop(text, ch == "whop_public", t["title"], img)
             except Exception as e:  # noqa: BLE001
                 log("publish_error", platform=ch, err=repr(e)[:160])
-                if "takedown" in repr(e).lower() or "suspended" in repr(e).lower():
+                _note_err(repr(e)[:220])
+                if isinstance(e, RailAuthError):
+                    until = (now() + timedelta(hours=72)).isoformat(timespec="seconds")
+                    st.setdefault("rail_off", {})[ch] = until
+                    st.setdefault("rail_parked", {})[ch] = {
+                        "until": until,
+                        "reason": "credentials rejected by the platform (401) - the token must be "
+                                  "re-minted by its owner before this rail can post again",
+                    }
+                    log("rail_parked", channel=ch, hours=72, reason="auth rejected (401)")
+                elif "takedown" in repr(e).lower() or "suspended" in repr(e).lower():
                     # platform killed the account: park the rail instead of knocking on
                     # a door that is closed for good; the health guard pings once per day.
                     until = (now() + timedelta(hours=72)).isoformat(timespec="seconds")
@@ -2332,6 +2366,8 @@ def publish(st: dict, job: dict, texts: dict[str, str], live: bool, draft_longfo
                                   "restored before this rail can post again",
                     }
                     log("rail_parked", channel=ch, hours=72, reason="platform takedown/suspension")
+        if not rec.get("ok") and LAST_ERR.get("msg"):
+            rec["err"] = LAST_ERR.pop("msg")
         rec["img_ok"] = bool(img.get("attached")) if live else bool(img["png"] or img["url"])
         if live and ch == "whop_private" and not rec["ok"]:
             st.setdefault("rail_off", {})[ch] = (now() + timedelta(hours=24)).isoformat(timespec="seconds")

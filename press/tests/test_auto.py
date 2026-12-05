@@ -1117,12 +1117,37 @@ def test_pub_tumblr_reports_http_errors(auto, monkeypatch):
     import urllib.error
 
     def boom(req, timeout=0):
-        raise urllib.error.HTTPError(req.full_url, 401, "Unauthorized", {},
-                                     __import__("io").BytesIO(b'{"meta":{"status":401}}'))
+        raise urllib.error.HTTPError(req.full_url, 500, "Server Error", {},
+                                     __import__("io").BytesIO(b'{"meta":{"status":500}}'))
 
     monkeypatch.setattr(auto.urllib.request, "urlopen", boom)
+    # 2026-12-05: a plain server error stays a soft False (retry tomorrow). Only an auth
+    # rejection is escalated - see the 401 test below.
     assert auto.pub_tumblr("A value post about card testing.") is False
     assert "publish_error" in auto.LOG_F.read_text()
+    assert auto.LAST_ERR.get("msg")            # the reason survives for the ledger record
+
+
+def test_pub_tumblr_401_raises_so_the_rail_gets_parked(auto, monkeypatch):
+    """2026-12-05: tumblr answered 401 code 1009 'Unable to authorize' on all 18 attempts from
+    2026-11-16 to 2026-12-05 (revoked OAuth1 token). Retrying was pointless, and because the
+    publish record kept err=None the ledger could only ever say '0 of N landed'. A 401 must
+    escalate: publish() then parks the rail 72h and parked_alerts names the real fix."""
+    for k, v in TUMBLR_ENV.items():
+        monkeypatch.setenv(k, v)
+    import io
+    import urllib.error
+    import pytest
+
+    def boom(req, timeout=0):
+        raise urllib.error.HTTPError(req.full_url, 401, "Unauthorized", {}, io.BytesIO(
+            b'{"meta":{"status":401},"errors":[{"title":"Unauthorized","code":1009,'
+            b'"detail":"Unable to authorize"}],"response":[]}'))
+
+    monkeypatch.setattr(auto.urllib.request, "urlopen", boom)
+    with pytest.raises(auto.RailAuthError):
+        auto.pub_tumblr("A value post about card testing.")
+    assert "1009" in auto.LAST_ERR.get("msg", "")
 
 
 def test_tumblr_is_a_url_rail_so_the_card_is_hosted(auto):
