@@ -1035,9 +1035,13 @@ def validate_copy(kind: str, topic: dict, channel: str, text: str) -> list[str]:
     nlinks = text.count("http")
     if kind == "value" and channel != "whop_private" and PRODUCT.search(text):
         p.append(f"{channel}: value post names the product (80/20 rule)")
-    if kind == "value" and channel == "whop_private" and nlinks > 2:
-        p.append(f"{channel}: member recap can carry at most 2 links")
-    if kind == "value" and nlinks > 1:
+    # 2026-12-05: <=2 links on the member rail (its own pointer plus the soft one finalize_text
+    # adds), <=1 everywhere else. The blanket check used to run on whop_private too and rejected
+    # exactly those two links, so every whop_private value post died at the editor gate.
+    if kind == "value" and channel == "whop_private":
+        if nlinks > 2:
+            p.append(f"{channel}: member recap can carry at most 2 links")
+    elif kind == "value" and nlinks > 1:
         p.append(f"{channel}: value post with {nlinks} links")
     nlinks_promo = len(re.findall(r"https?://\S+", text))
     if kind == "promo" and channel not in ("devto", "nostr30023", "whop_private"):
@@ -1240,7 +1244,9 @@ def _plan_value(st, cad, out, day, todays, room, runs_left, today, rails, pool) 
 
 def _plan_promo(st, cad, day, room, today, promos) -> list[dict]:
     out: list[dict] = []
-    vplatforms = list(VALUE_PLATFORMS) + ["whop_public"]
+    # 2026-12-05: whop_public first - appended last it was truncated by topic_max_rails every day
+    # and the storefront never got the day's promo.
+    vplatforms = ["whop_public"] + list(VALUE_PLATFORMS)
     # The cadence is the source of truth for ENABLED rails (same guard as _plan_value):
     # VALUE_PLATFORMS includes SELLER_RAILS, so a rail removed from cadence.json
     # (pinterest_a, 2026-10-08) would KeyError this list comprehension and kill the whole
@@ -1898,8 +1904,13 @@ def _whop_keys() -> list[str]:
     """Account key first: it posts AS the company admin (runtime truth 2026-09-27: the asset-bot
     v2 app key, installed on AttestOS, can create/attach experiences but its bot user gets
     'cannot post on this feed'). The app key follows for discovery, create and attach."""
-    ks = [os.environ.get(k, "").strip() for k in ("WHOP_API_KEY", "WHOP_APP_KEY")]
-    return [k for i, k in enumerate(ks) if k and k not in ks[:i]]
+    # 2026-12-05: company key only - it is the only key that can write (measured on all seven
+    # companies: company key 200 on /products and /forum_posts, app key 403 / missing scope).
+    company = os.environ.get("WHOP_API_KEY", "").strip()
+    if company:
+        return [company]
+    app = os.environ.get("WHOP_APP_KEY", "").strip()
+    return [app] if app else []
 
 
 def _whop_api(path: str, method: str = "GET", body: dict | None = None,
