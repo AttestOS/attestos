@@ -222,6 +222,26 @@ export function parseAddr(header: string, field: string): string | null {
   return (v.match(/<([^>]+)>/)?.[1] ?? v.trim().split(/\s+/)[0]).toLowerCase();
 }
 
+/** Record a stop or failed delivery for an address known to this venture.
+ * Includes earlier recipients no longer in an active prospect sequence. Never
+ * create a suppression for an unrelated sender based on a guessed match.
+ */
+export async function recordHistoricalSignal(env: Env, email: string, kind: "bounced" | "undeliverable" | "replied-no") {
+  const address = String(email || "").trim().toLowerCase();
+  if (!isEmail(address)) return false;
+  const known = await first<{ x: number }>(env, "SELECT 1 AS x FROM outbox WHERE lower(to_email) = ? AND status = 'sent' LIMIT 1", address);
+  const prospect = known ? null : await first<{ x: number }>(env, "SELECT 1 AS x FROM prospects WHERE lower(contact_email) = ? LIMIT 1", address);
+  if (!known && !prospect) return false;
+  await suppress(env, address, kind);
+  return true;
+}
+
+/** Process the oldest unprocessed IMAP UIDs first so a busy inbox cannot skip
+ * stops/bounces when the batch limit is exceeded. */
+export function nextReplyUids(uids: number[], from: number) {
+  return uids.filter((u) => u >= from).sort((a, b) => a - b).slice(0, 40);
+}
+
 /** Cron (every 30 min): look at new INBOX mail on each lane. A message from a prospect's address = reply → stop the
  *  sequence, notify the owner. "no"/"unsubscribe" replies also suppress the address. Bounces suppress too. */
 export async function pollReplies(env: Env) {
@@ -235,7 +255,7 @@ export async function pollReplies(env: Env) {
       const box = await s.examine("INBOX");
       const mark = st.imap?.INBOX;
       const from = mark && mark.v === box.uidValidity ? mark.u + 1 : Math.max(1, box.uidNext - 50);
-      const uids = (await s.uidSearch(`UID ${from}:*`)).filter((u) => u >= from).slice(-40);
+      const uids = nextReplyUids(await s.uidSearch(`UID ${from}:*`), from);
       const msgs = await s.fetch(uids, 1500);
       for (const msg of msgs) {
         const sender = parseAddr(msg.header, "From");
@@ -255,14 +275,18 @@ export async function pollReplies(env: Env) {
               // hard: counts toward the bounce brake; soft/gone: the sequence ends quietly and counts as nothing
               await run(env, "UPDATE prospects SET status = ? WHERE domain = ?", hard ? "bounced" : "undeliverable", p.domain);
               await run(env, "UPDATE outbox SET status = 'failed', error = ? WHERE ref = ? AND status = 'queued'", hard ? "bounced" : "undeliverable", p.domain);
-              await suppress(env, target, hard ? "bounced" : "undeliverable");
             }
+            await recordHistoricalSignal(env, target, cls.kind === "bounce" ? "bounced" : "undeliverable");
           }
           continue;
         }
         if (!sender) continue;
         const p = await first<{ domain: string; status: string; page_url: string }>(env, "SELECT domain, status, page_url FROM prospects WHERE contact_email = ? AND status IN ('sent','followed','nudged')", sender);
-        if (!p) continue;
+        if (!p) {
+          if (cls.kind === "stop") await recordHistoricalSignal(env, sender, "replied-no");
+          else if (cls.kind === "soft" || cls.kind === "gone") await recordHistoricalSignal(env, sender, "undeliverable");
+          continue;
+        }
         if (cls.kind === "auto") continue;                               // out-of-office: the sequence carries on
         if (cls.kind === "soft" || cls.kind === "gone") {               // full / unmonitored / left: end quietly, not a "no"
           await run(env, "UPDATE prospects SET status = 'undeliverable', replied_at = datetime('now') WHERE domain = ?", p.domain);

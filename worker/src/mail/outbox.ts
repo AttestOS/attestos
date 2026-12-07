@@ -14,7 +14,7 @@ export async function isSuppressed(env: Env, email: string) {
 }
 export async function suppress(env: Env, email: string, reason: string) {
   await run(env, "INSERT OR IGNORE INTO suppress (email, reason) VALUES (?, ?)", email.toLowerCase(), reason.slice(0, 60));
-  await run(env, "UPDATE outbox SET status = 'failed', error = 'suppressed' WHERE to_email = ? AND status = 'queued' AND kind IN ('first','follow')", email.toLowerCase());
+  await run(env, "UPDATE outbox SET status = 'failed', error = 'suppressed' WHERE to_email = ? AND status = 'queued' AND kind IN ('first','follow','nudge')", email.toLowerCase());
 }
 
 export async function unsubscribeUrl(env: Env, email: string) {
