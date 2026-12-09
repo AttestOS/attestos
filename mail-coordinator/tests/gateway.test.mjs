@@ -77,3 +77,15 @@ test('output contains no secret, email or response caching',async()=>{
  assert.equal(r.headers.get('cache-control'),'no-store');
  assert.doesNotMatch(JSON.stringify(r.data),/person@example|box@example|aaaaaaa|hhhhhhh/);
 });
+
+test('cross-venture domain suppressions block reservations and already-reserved sends',async()=>{
+ const env=await fixture();
+ assert.equal((await call(env,'reserve',reservation(id(20)))).data.authorized,true);
+ assert.equal((await call(env,'suppress',{domain:'Example.Test',reason:'opt-out'},t2)).data.ok,true);
+ assert.equal((await call(env,'consume',{request_id:id(20)})).data.authorized,false);
+ assert.equal((await call(env,'reserve',reservation(id(21),{recipient:'other@example.test'}))).data.authorized,false);
+ const row=env.DB.db.prepare('SELECT target_hash FROM suppressions').get();
+ assert.equal(row.target_hash,await hash('domain','example.test'));
+ for (const data of [{domain:'@example.test',reason:'opt-out'},{domain:'example.test',recipient:'a@example.test',reason:'opt-out'},{reason:'opt-out'},{domain:'bad..test',reason:'opt-out'}])
+  assert.equal((await call(env,'suppress',data)).status,400);
+});

@@ -36,6 +36,13 @@ function address(raw) {
      host.split('.').some(label=>label.length>63 || !/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/.test(label))) throw new Error('invalid address');
   return v;
 }
+function domain(raw) {
+  if (typeof raw !== 'string') throw new Error('invalid domain');
+  const host = raw.trim().toLowerCase();
+  // Reuse the same conservative canonicalization as address hashing.
+  if (address('x@' + host).split('@')[1] !== host) throw new Error('invalid domain');
+  return host;
+}
 async function keyedHash(secret,kind,value) {
   if(typeof secret!=='string' || secret.length<40)throw new Error('missing hash key');
   const key=await crypto.subtle.importKey('raw',encoder.encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']);
@@ -99,9 +106,12 @@ export default {
       return json({ok:true,authorized:result.results.length===1});
     }
     try {
-      fields(data,['recipient','reason']);
+      fields(data,['recipient','domain','reason']);
       if(!['reply-stop','opt-out','bounced','undeliverable'].includes(data.reason))return json({ok:false},400);
-      const email=address(data.recipient),target=await keyedHash(env.HASH_KEY,'email',email);
+      if(Object.hasOwn(data,'recipient') === Object.hasOwn(data,'domain'))return json({ok:false},400);
+      const kind=Object.hasOwn(data,'domain') ? 'domain' : 'email';
+      const value=kind==='domain' ? domain(data.domain) : address(data.recipient);
+      const target=await keyedHash(env.HASH_KEY,kind,value);
       const result=await env.DB.prepare('INSERT OR IGNORE INTO suppressions(target_hash,reason) VALUES (?,?)').bind(target,data.reason).run();
       if(!result || result.success===false)return fail();
       return json({ok:true});

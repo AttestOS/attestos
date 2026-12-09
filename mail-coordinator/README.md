@@ -14,3 +14,5 @@ The separate Proofhand D1 schema is installed with `enabled=0` and `bootstrap_co
 - Current code requires concrete `CLIENT_TOKENS` and a long `HASH_KEY` secret, and a D1 `DB` binding. With missing/malformed credentials it refuses requests. Do not commit those secrets.
 
 Local tests: Node 22 `node --test --no-warnings mail-coordinator/tests/*.test.mjs` exercises synthetic rows only. D1's disabled state and SQL support were separately probed; real D1 concurrency and full integration are not tested.
+
+The draft gateway also accepts `{domain, reason}` in place of `{recipient, reason}` on `/suppress` and HMACs the normalized domain; both fields together are rejected. This permits a venture to propagate explicit domain-wide exclusions. It is proposed only: this increment has not been deployed to the disabled gateway. Domain suppression has wider impact and needs authorization policy and abuse review before enabling any client. No automatic unsuppress operation exists.
