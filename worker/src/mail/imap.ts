@@ -85,7 +85,16 @@ export class ImapSession {
   async uidSearch(criteria: string): Promise<number[]> {
     const r = await this.cmd(`UID SEARCH ${criteria}`);
     if (r.status !== "OK") throw new ImapError("protocol", `SEARCH: ${r.text.slice(0, 160)}`);
-    return r.untagged.filter((u) => /^\* SEARCH/i.test(u.line)).flatMap((u) => u.line.replace(/^\* SEARCH/i, "").trim().split(/\s+/)).map(Number).filter((n) => n > 0);
+    const rows = r.untagged.filter((u) => /^\* SEARCH(?:\s|$)/i.test(u.line));
+    if (rows.length !== 1) throw new ImapError("protocol", "invalid SEARCH response");
+    const raw = rows[0].line.replace(/^\* SEARCH/i, "").trim();
+    if (!raw) return [];
+    const parts = raw.split(/\s+/);
+    if (parts.some(p => !/^[1-9]\d*$/.test(p) || !Number.isSafeInteger(Number(p))))
+      throw new ImapError("protocol", "invalid SEARCH UID");
+    const ids = parts.map(Number);
+    if (new Set(ids).size !== ids.length) throw new ImapError("protocol", "duplicate SEARCH UID");
+    return ids;
   }
 
   /** Headers of interest + the first `textBytes` of the body for each UID. */

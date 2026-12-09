@@ -272,8 +272,8 @@ export async function pollReplies(env: Env) {
       // Ignore messages arriving after EXAMINE's snapshot; the next pass will process them.
       const uids = nextReplyUids(found.filter(u => u < box.uidNext), from);
       const msgs = await s.fetch(uids, 1500);
-      if (msgs.length !== uids.length || new Set(msgs.map(m => m.uid)).size !== uids.length || uids.some(u => !msgs.some(m => m.uid === u)))
-        throw new Error('incomplete IMAP fetch');
+      if (msgs.length !== uids.length || new Set(msgs.map(m => m.uid)).size !== uids.length || uids.some(u => !msgs.some(m => m.uid === u)) ||
+          msgs.some(m => !m.header || !(m.text instanceof Uint8Array))) throw new Error('incomplete IMAP fetch');
       for (const msg of msgs) {
         const sender = parseAddr(msg.header, "From");
         const text = decodeBody(new TextDecoder().decode(msg.text)).slice(0, 4000);
