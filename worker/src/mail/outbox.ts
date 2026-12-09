@@ -1,3 +1,5 @@
+import { coordinationClient } from "./coordination";
+import { flushSuppressions, hasPendingSuppressions } from "./suppression-sync";
 import type { Env } from "../env";
 import { all, first, logError, run } from "../lib/db";
 import { signToken } from "../lib/crypto";
@@ -10,7 +12,9 @@ import { COLD_KINDS, laneCounts, laneState, laneUsable, lanes, saveLaneState, ty
 export type Kind = "first" | "follow" | "nudge" | "link" | "verify" | "reset" | "notice";
 
 export async function isSuppressed(env: Env, email: string) {
-  return !!(await first(env, "SELECT 1 AS x FROM suppress WHERE email = ?", email.toLowerCase()));
+  const r = await env.DB.prepare("SELECT 1 AS x FROM suppress WHERE lower(email) = ? LIMIT 1").bind(email.toLowerCase()).all();
+  if (!r.success || !Array.isArray(r.results)) throw new Error("suppression state unavailable");
+  return r.results.length > 0;
 }
 export async function suppress(env: Env, email: string, reason: string) {
   await run(env, "INSERT OR IGNORE INTO suppress (email, reason) VALUES (?, ?)", email.toLowerCase(), reason.slice(0, 60));
@@ -32,19 +36,21 @@ export async function enqueue(env: Env, m: { to: string; subject: string; body: 
 
 export const mailArmed = (env: Env) => lanes(env).length > 0;
 
-type Row = { id: number; to_email: string; subject: string; body: string; kind: Kind; ref: string | null; attempts: number };
+type Row = { id: number; to_email: string; subject: string; body: string; kind: Kind; ref: string | null; attempts: number; lane: string | null };
 
 /** Send queued mail within each lane's caps. `onlyId` = send just that row now (verification emails).
  *  Rows are claimed with a conditional UPDATE, so a cron run and an immediate send can never double-send. */
 export async function processOutbox(env: Env, o: { onlyId?: number; max?: number; deadlineMs?: number } = {}) {
   const ls = lanes(env);
   if (!ls.length) return { sent: 0, failed: 0, reason: "no mail lane armed" };
+  const coordinator = coordinationClient(env);
+  if (!coordinator) return { sent: 0, failed: 0, reason: "mail coordination unavailable" };
+  if (!(await flushSuppressions(env, coordinator))) return { sent: 0, failed: 0, reason: "suppression synchronization pending" };
   const deadline = Date.now() + (o.deadlineMs ?? 20_000);
-  // Rows stuck in 'sending' (a crashed invocation) go back to the queue after 15 minutes.
-  if (!o.onlyId) await run(env, "UPDATE outbox SET status = 'queued' WHERE status = 'sending' AND created_at < datetime('now','-15 minutes') AND attempts < 5");
+  // Never automatically retry stale claims: SMTP may already have accepted the message.
   const rows = o.onlyId
-    ? await all<Row>(env, "SELECT id, to_email, subject, body, kind, ref, attempts FROM outbox WHERE id = ? AND status = 'queued'", o.onlyId)
-    : await all<Row>(env, `SELECT id, to_email, subject, body, kind, ref, attempts FROM outbox WHERE status = 'queued'
+    ? await all<Row>(env, "SELECT id, to_email, subject, body, kind, ref, attempts, lane FROM outbox WHERE id = ? AND status = 'queued'", o.onlyId)
+    : await all<Row>(env, `SELECT id, to_email, subject, body, kind, ref, attempts, lane FROM outbox WHERE status = 'queued'
         ORDER BY CASE WHEN kind IN ('verify','reset','notice') THEN 0 ELSE 1 END, id LIMIT ?`, o.max ?? 12);
   if (!rows.length) return { sent: 0, failed: 0 };
 
@@ -62,27 +68,42 @@ export async function processOutbox(env: Env, o: { onlyId?: number; max?: number
       const pinned = parent?.lane ? ctx.get(parent.lane) : undefined;
       const lc = parent?.lane && lanes(env).some((l) => l.id === parent.lane) ? (pinned && fits(pinned) ? pinned : undefined) : [...ctx.values()].find(fits);
       if (!lc) continue;
+      const attempt = crypto.randomUUID();
+      if (!(await coordinator('reserve',{request_id:attempt,mailbox:lc.lane.user,recipient:row.to_email,mail_class:cold ? 'cold' : 'transactional'}))) continue;
       const claim = await run(env, "UPDATE outbox SET status = 'sending', attempts = attempts + 1, lane = ? WHERE id = ? AND status = 'queued'", lc.lane.id, row.id);
-      if (!Number(claim.meta?.changes ?? 0)) continue;
-      if (cold && (await isSuppressed(env, row.to_email))) { await run(env, "UPDATE outbox SET status = 'failed', error = 'suppressed' WHERE id = ?", row.id); continue; }
+      if (!claim.success || !Number(claim.meta?.changes ?? 0)) continue;
+      if (cold && (await isSuppressed(env, row.to_email))) { await run(env, "UPDATE outbox SET status = 'failed', error = 'suppressed' WHERE id = ? AND status = 'sending'", row.id); continue; }
       const messageId = `<${crypto.randomUUID()}@${lc.lane.user.split("@")[1] || "attestos.local"}>`;
       const unsub = cold ? await unsubscribeUrl(env, row.to_email) : undefined;
       let attachments: Attachment[] = [];
       try { attachments = await attachmentsFor(env, row); } catch (e) { await logError(env, "outbox", `guide: ${e instanceof Error ? e.message : String(e)}`); }
       const mime = buildMime({ from: lc.lane.user, fromName: lc.lane.fromName, to: row.to_email, subject: row.subject, text: row.body, messageId, listUnsubscribe: unsub, listUnsubscribeMailto: cold ? lc.lane.user : undefined, inReplyTo: parent?.message_id || undefined, attachments });
+      // Consume at the last shared durable boundary; denied rows retain their previous lane and attempts.
+      if (!(await coordinator('consume',{request_id:attempt}))) {
+        await run(env,"UPDATE outbox SET status='queued', attempts=attempts-1, lane=? WHERE id=? AND status='sending'",row.lane,row.id);
+        continue;
+      }
+      const current = await first<{status:string}>(env,"SELECT status FROM outbox WHERE id=?",row.id);
+      if (current?.status !== 'sending' || await isSuppressed(env,row.to_email) || await hasPendingSuppressions(env) || !(laneUsable(await laneState(env,lc.lane.id)))) {
+        await run(env,"UPDATE outbox SET status='queued', attempts=attempts-1, lane=? WHERE id=? AND status='sending'",row.lane,row.id);
+        continue;
+      }
       try {
         lc.s ??= await SmtpSession.open({ host: lc.lane.host, port: lc.lane.smtpPort, user: lc.lane.user, pass: lc.lane.pass });
         await lc.s.send(lc.lane.user, row.to_email, mime);
-        await run(env, "UPDATE outbox SET status = 'sent', sent_at = datetime('now'), message_id = ?, error = NULL WHERE id = ?", messageId, row.id);
+        // Preserve a concurrently recorded stop or owner action. SMTP acceptance is
+        // real, but an externally changed row needs reconciliation, not overwriting.
+        const recorded = await run(env, "UPDATE outbox SET status = 'sent', sent_at = datetime('now'), message_id = ?, error = NULL WHERE id = ? AND status = 'sending'", messageId, row.id);
+        if (!recorded.success) throw new Error('outbox acceptance persistence failed');
         lc.c.hour++; if (cold) lc.c.cold++; else lc.c.tx++;
         sent++;
       } catch (e) {
         const err = e instanceof SmtpError ? e : new SmtpError("connection", 0, e instanceof Error ? e.message : String(e));
-        const permanent = err.permanent;
-        const giveUp = permanent || row.attempts + 1 >= 5;
-        // A refused attempt still counts against the provider's limits: stamp it so the lane caps include it.
-        await run(env, `UPDATE outbox SET status = ?, error = ?${permanent ? ", sent_at = datetime('now')" : ""} WHERE id = ?`, giveUp ? "failed" : "queued", err.message.slice(0, 300), row.id);
-        if (giveUp) failed++;
+        // A missing/ambiguous SMTP response or bookkeeping error may follow acceptance.
+        // Never automatically retry it. Explicit SMTP refusals are recorded as failed.
+        const definiteRefusal = err instanceof SmtpError && Number(err.code) >= 400;
+        await run(env, `UPDATE outbox SET status = ?, error = ?${definiteRefusal ? ", sent_at = datetime('now')" : ""} WHERE id = ? AND status = 'sending'`, definiteRefusal ? "failed" : "uncertain", err.message.slice(0, 300), row.id);
+        failed++;
         if (err.failure === "recipient") {
           // a full / temporarily refusing mailbox is not a bounce (owner 2026-11-04)
           const soft = /\b(5\.2\.2|4\.\d\.\d+)\b|mailbox (is )?full|over (the )?quota|quota exceeded|insufficient (storage|space)|out of storage|temporar/i.test(String(err.message || ""));

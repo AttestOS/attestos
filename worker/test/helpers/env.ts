@@ -16,6 +16,7 @@ export async function makeEnv(extra: Record<string, unknown> = {}) {
     ASSETS: { fetch: async (req) => new Response(`<!doctype html><title>asset</title>${new URL(req.url).pathname}`, { headers: { "content-type": "text/html" } }) },
     SITE_URL: ORIGIN,
     BRAND: "AttestOS",
+    MAIL_COORDINATOR_TEST: async () => true, // synthetic only; not a production Worker binding
     APP_SECRET: "test-secret-0123456789-abcdefghijklmnopqrstuvwxyz",
     OWNER_PASSWORD_HASH: await hashPassword("owner-pass-123", 10_000),
     ...extra,

@@ -164,6 +164,9 @@ describe("honest outreach", () => {
     expect((await outreachTick(env)).queued).toBe(3);
     failNext = new SmtpError("recipient", 550, "no such user");
     await processOutbox(env);
+    // A newly observed bounce blocks further sends until its suppression is propagated.
+    expect(sent).toHaveLength(0);
+    await processOutbox(env);
     expect(sent).toHaveLength(2);
     expect(q("SELECT COUNT(*) AS n FROM suppress")[0].n).toBe(1);
     expect((await outreachTick(env)).queued).toBe(0); // cap of 3 used today (2 sent + 1 refused attempt)
