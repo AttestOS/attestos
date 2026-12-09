@@ -6,7 +6,7 @@ import { isEmail, normHost } from "./lib/util";
 import { notifyOwner } from "./lib/notify";
 import { budgetState } from "./lib/quota";
 import { enqueue, suppress } from "./mail/outbox";
-import { laneCounts, laneState, laneUsable, lanes, saveLaneState } from "./mail/lanes";
+import { laneCounts, laneState, laneUsable, lanes } from "./mail/lanes";
 import { ImapSession } from "./mail/imap";
 import { classifyInbound, decodeBody, failedRecipient } from "./mail/inbound";
 import { VENDORS } from "./scanner";
@@ -252,11 +252,28 @@ export async function pollReplies(env: Env) {
     let s: ImapSession | null = null;
     try {
       s = await ImapSession.open({ host: l.imapHost, port: l.imapPort, user: l.user, pass: l.pass, timeoutMs: 12000 });
+      // Separate, mailbox-specific history cursor: never reuse the old partial INBOX mark.
+      // A new mailbox or changed UIDVALIDITY starts at UID 1, not the latest 50.
+      const keyBytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(l.user.toLowerCase()));
+      const mailboxHash = Array.from(new Uint8Array(keyBytes), b => b.toString(16).padStart(2,'0')).join('');
+      const cursorKey = `imap-history-v2:${l.id}:${mailboxHash}`;
+      const previous = await getSetting(env, cursorKey);
+      let mark: {v:number;u:number} | null = null;
+      if (previous) {
+        try { const p = JSON.parse(previous); if (Number.isSafeInteger(p.v) && p.v > 0 && Number.isSafeInteger(p.u) && p.u >= 0) mark = p; } catch { /* restart safely */ }
+      }
       const box = await s.examine("INBOX");
-      const mark = st.imap?.INBOX;
-      const from = mark && mark.v === box.uidValidity ? mark.u + 1 : Math.max(1, box.uidNext - 50);
-      const uids = nextReplyUids(await s.uidSearch(`UID ${from}:*`), from);
+      if (!Number.isSafeInteger(box.uidValidity) || box.uidValidity < 1 || !Number.isSafeInteger(box.uidNext) || box.uidNext < 1)
+        throw new Error('invalid IMAP UID metadata');
+      if (mark?.v === box.uidValidity && mark.u >= box.uidNext) throw new Error('inconsistent IMAP cursor');
+      const from = mark && mark.v === box.uidValidity ? mark.u + 1 : 1;
+      const found = await s.uidSearch(`UID ${from}:*`);
+      if (!Array.isArray(found) || found.some(u => !Number.isSafeInteger(u) || u < 1)) throw new Error('invalid IMAP search');
+      // Ignore messages arriving after EXAMINE's snapshot; the next pass will process them.
+      const uids = nextReplyUids(found.filter(u => u < box.uidNext), from);
       const msgs = await s.fetch(uids, 1500);
+      if (msgs.length !== uids.length || new Set(msgs.map(m => m.uid)).size !== uids.length || uids.some(u => !msgs.some(m => m.uid === u)) ||
+          msgs.some(m => !m.header || !(m.text instanceof Uint8Array))) throw new Error('incomplete IMAP fetch');
       for (const msg of msgs) {
         const sender = parseAddr(msg.header, "From");
         const text = decodeBody(new TextDecoder().decode(msg.text)).slice(0, 4000);
@@ -307,11 +324,19 @@ export async function pollReplies(env: Env) {
             const m = linkReply(env, p, subj);
             linked = !!(await enqueue(env, { to: sender, subject: m.subject, body: m.body, kind: "link", ref: p.domain }));
           }
-          await notifyOwner(env, { title: `Reply from ${p.domain}`, message: `${sender} replied.${linked ? " The links went back automatically, in-thread." : ""} Answer from ${l.user}.`, priority: 5 });
+          await notifyOwner(env, { title: `Reply from ${p.domain}`, message: `${sender} replied.${linked ? " An in-thread link reply was queued; delivery is not confirmed." : ""} Answer from ${l.user}.`, priority: 5 });
         }
       }
-      const top = uids.length ? Math.max(...uids) : mark && mark.v === box.uidValidity ? mark.u : box.uidNext - 1;
-      await saveLaneState(env, l.id, { ...st, imap: { ...(st.imap || {}), INBOX: { v: box.uidValidity, u: top } } });
+      const after = await s.examine("INBOX");
+      if (after.uidValidity !== box.uidValidity) throw new Error('IMAP UIDVALIDITY changed during scan');
+      const top = uids.length ? Math.max(...uids) : box.uidNext - 1;
+      const value = JSON.stringify({v:box.uidValidity,u:top});
+      // Compare-and-swap prevents overlapping polls from rolling a newer cursor backward.
+      // A concurrent lane pause is stored independently and can never be overwritten here.
+      const saved = previous === null
+        ? await run(env, "INSERT OR IGNORE INTO settings(key,value,updated_at) VALUES (?,?,datetime('now'))", cursorKey, value)
+        : await run(env, "UPDATE settings SET value=?,updated_at=datetime('now') WHERE key=? AND value=?", value, cursorKey, previous);
+      if (!Number(saved.meta?.changes ?? 0)) throw new Error('IMAP cursor changed concurrently');
     } catch (e) { await logError(env, `imap:${l.id}`, e); }
     finally { if (s) await s.logout(); }
   }
