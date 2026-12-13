@@ -7,22 +7,22 @@
   "trial-abuse": 6,
   "api-key-farming": 6,
   "promo-store-scan": 3,
-  "http-402-crawling": 2,
+  "http-402-crawling": 3,
   "training-vs-search": 2,
   "promo-store-free-plan": 3,
   "robots-mistakes": 2,
   "card-testing-pattern": 6,
-  "login-stuffing": 5,
+  "login-stuffing": 6,
   "promo-plans-store": 3,
   "crawl-logs": 2,
-  "checkout-puzzle-cost": 6,
+  "checkout-puzzle-cost": 7,
   "pow-explained": 6,
   "promo-saas-scan": 3,
   "agent-keys": 2,
   "verify-on-server": 6,
-  "risk-score-use": 5,
+  "risk-score-use": 6,
   "promo-saas-integrity": 3,
-  "passkeys-for-saas": 5,
+  "passkeys-for-saas": 6,
   "token-single-use": 6,
   "promo-saas-docs": 3,
   "private-access-tokens": 2,
@@ -36,16 +36,16 @@
   "gift-card-abuse": 6,
   "promo-agentpass": 3,
   "honeypot-limits": 2,
-  "promo-plans-publisher": 2,
+  "promo-plans-publisher": 3,
   "client-handover-keys": 2,
   "promo-agency-scan": 2,
   "accessibility-captcha": 3,
   "replace-captcha-checklist": 1,
   "form-endpoint-exposure": 2,
   "promo-agency-enterprise": 2,
-  "monitor-failure-rates": 1,
+  "monitor-failure-rates": 2,
   "promo-plans-agency": 2,
-  "domain-allowlist": 1,
+  "domain-allowlist": 2,
   "signup-defence-stack": 1,
   "wordpress-forms": 1,
   "migrating-from-recaptcha": 1,
@@ -5575,18 +5575,268 @@
    "topic": "at://did:plc:oxq",
    "due": "",
    "ok": true
+  },
+  {
+   "ts": "2026-12-13T01:58:31+00:00",
+   "kind": "value",
+   "platform": "bsky",
+   "topic": "monitor-failure-rates",
+   "due": "",
+   "ok": true,
+   "live": true,
+   "img": "upload",
+   "img_src": "card",
+   "img_ok": true
+  },
+  {
+   "ts": "2026-12-13T01:58:34+00:00",
+   "kind": "value",
+   "platform": "bsky",
+   "topic": "domain-allowlist",
+   "due": "",
+   "ok": true,
+   "live": true,
+   "img": "upload",
+   "img_src": "card",
+   "img_ok": true
+  },
+  {
+   "ts": "2026-12-13T01:58:38+00:00",
+   "kind": "value",
+   "platform": "pinterest",
+   "topic": "login-stuffing",
+   "due": "2026-12-13T02:13:00Z",
+   "ok": true,
+   "live": true,
+   "img": "https://attestos-edge.proofhand.workers.dev/api/press/img/d41fcf8bd523df4705702007bb14b7c48d314ff6a5792a24dec0eea2ae398e2b.png",
+   "img_src": "card",
+   "img_ok": true
+  },
+  {
+   "ts": "2026-12-13T01:58:41+00:00",
+   "kind": "value",
+   "platform": "pinterest",
+   "topic": "checkout-puzzle-cost",
+   "due": "2026-12-13T02:53:00Z",
+   "ok": true,
+   "live": true,
+   "img": "https://attestos-edge.proofhand.workers.dev/api/press/img/6a0256fce2475c6f7eaf5acab95b862f3a0fb35e4b0bafb1afea5b851864d8f4.png",
+   "img_src": "card",
+   "img_ok": true
+  },
+  {
+   "ts": "2026-12-13T01:58:49+00:00",
+   "kind": "value",
+   "platform": "nostrnote",
+   "topic": "risk-score-use",
+   "due": "",
+   "ok": true,
+   "live": true,
+   "img": "https://attestos-edge.proofhand.workers.dev/api/press/img/59dafdbea0ed588fb15e7583f14dd836a15530e8c0b65ccecd82261b368f99f0.png",
+   "img_src": "card",
+   "img_ok": true
+  },
+  {
+   "ts": "2026-12-13T01:59:01+00:00",
+   "kind": "value",
+   "platform": "mastodon",
+   "topic": "risk-score-use",
+   "due": "",
+   "ok": true,
+   "live": true,
+   "img": "upload",
+   "img_src": "card",
+   "img_ok": true
+  },
+  {
+   "ts": "2026-12-13T01:59:02+00:00",
+   "kind": "value",
+   "platform": "discord",
+   "topic": "risk-score-use",
+   "due": "",
+   "ok": true,
+   "live": true,
+   "img": "https://attestos-edge.proofhand.workers.dev/api/press/img/8ec3765515abd677660033006c515f34571461f2fac94e34aae54afa38c2718e.png",
+   "img_src": "card",
+   "img_ok": true
+  },
+  {
+   "ts": "2026-12-13T01:59:10+00:00",
+   "kind": "value",
+   "platform": "nostrnote",
+   "topic": "passkeys-for-saas",
+   "due": "",
+   "ok": true,
+   "live": true,
+   "img": "https://attestos-edge.proofhand.workers.dev/api/press/img/4f0a49bdfb712e1a3dd2f73b2410e1b74669b53395736eda97d1f0e95541a978.png",
+   "img_src": "card",
+   "img_ok": true
+  },
+  {
+   "ts": "2026-12-13T01:59:22+00:00",
+   "kind": "value",
+   "platform": "mastodon",
+   "topic": "passkeys-for-saas",
+   "due": "",
+   "ok": true,
+   "live": true,
+   "img": "upload",
+   "img_src": "card",
+   "img_ok": true
+  },
+  {
+   "ts": "2026-12-13T01:59:25+00:00",
+   "kind": "value",
+   "platform": "discord",
+   "topic": "passkeys-for-saas",
+   "due": "",
+   "ok": true,
+   "live": true,
+   "img": "https://attestos-edge.proofhand.workers.dev/api/press/img/df0d30f3ac257a516054cab45757171fab6154165935604e93636f0c710bb152.png",
+   "img_src": "card",
+   "img_ok": true
+  },
+  {
+   "ts": "2026-12-13T01:59:29+00:00",
+   "kind": "value",
+   "platform": "whop_private",
+   "topic": "http-402-crawling",
+   "due": "",
+   "ok": true,
+   "live": true,
+   "img": "https://attestos-edge.proofhand.workers.dev/api/press/img/f4bd89bcd85d3c9c7e761e5fba2430f86b56f06bf89f4f5c6eb408fdcdcd60a6.png",
+   "img_src": "card",
+   "img_ok": true
+  },
+  {
+   "ts": "2026-12-13T01:59:36+00:00",
+   "kind": "value",
+   "platform": "tumblr",
+   "topic": "monitor-failure-rates",
+   "due": "",
+   "ok": false,
+   "live": true,
+   "img": "https://attestos-edge.proofhand.workers.dev/api/press/img/8bfac7b07970c3c7c0084b37ab6a7135ed0ba5fabafa65a84e0fba59c59b6b9d.png",
+   "img_src": "card",
+   "err": "RailAuthError('tumblr auth rejected: HTTP 401 {\"meta\":{\"status\":401,\"msg\":\"Unauthorized\"},\"errors\":[{\"title\":\"Unauthorized\",\"code\":1009,\"detail\":\"Unable to authorize\"')",
+   "img_ok": false
+  },
+  {
+   "ts": "2026-12-13T01:59:41+00:00",
+   "kind": "value",
+   "platform": "tumblr",
+   "topic": "domain-allowlist",
+   "due": "",
+   "ok": false,
+   "live": true,
+   "img": "https://attestos-edge.proofhand.workers.dev/api/press/img/dc0a000b7aee87b78ceceeae5bd7e3157591bc755030c0e4310d2a4e0396da72.png",
+   "img_src": "card",
+   "err": "RailAuthError('tumblr auth rejected: HTTP 401 {\"meta\":{\"status\":401,\"msg\":\"Unauthorized\"},\"errors\":[{\"title\":\"Unauthorized\",\"code\":1009,\"detail\":\"Unable to authorize\"')",
+   "img_ok": false
+  },
+  {
+   "ts": "2026-12-13T01:59:57+00:00",
+   "kind": "promo",
+   "platform": "whop_public",
+   "topic": "promo-plans-publisher",
+   "due": "",
+   "ok": true,
+   "live": true,
+   "img": "https://attestos-edge.proofhand.workers.dev/api/press/img/1a8ebec5f0137037024149942cf06c2d1af23b919a29de39422e31dbb7f5d003.png",
+   "img_src": "card",
+   "img_ok": true
+  },
+  {
+   "ts": "2026-12-13T01:59:58+00:00",
+   "kind": "promo",
+   "platform": "pinterest",
+   "topic": "promo-plans-publisher",
+   "due": "2026-12-13T02:14:00Z",
+   "ok": true,
+   "live": true,
+   "img": "https://attestos-edge.proofhand.workers.dev/api/press/img/6078bec63008a6f2de56a4a919b06067805b0b6dba9e6da1b2c50b07f4d3999d.png",
+   "img_src": "card",
+   "img_ok": true
+  },
+  {
+   "ts": "2026-12-13T01:59:59+00:00",
+   "kind": "promo",
+   "platform": "bsky",
+   "topic": "promo-plans-publisher",
+   "due": "",
+   "ok": true,
+   "live": true,
+   "img": "upload",
+   "img_src": "card",
+   "img_ok": true
+  },
+  {
+   "ts": "2026-12-13T02:00:00+00:00",
+   "kind": "promo",
+   "platform": "nostrnote",
+   "topic": "promo-plans-publisher",
+   "due": "",
+   "ok": true,
+   "live": true,
+   "img": "https://attestos-edge.proofhand.workers.dev/api/press/img/1a8ebec5f0137037024149942cf06c2d1af23b919a29de39422e31dbb7f5d003.png",
+   "img_src": "card",
+   "img_ok": true
+  },
+  {
+   "ts": "2026-12-13T02:00:12+00:00",
+   "kind": "promo",
+   "platform": "mastodon",
+   "topic": "promo-plans-publisher",
+   "due": "",
+   "ok": true,
+   "live": true,
+   "img": "upload",
+   "img_src": "card",
+   "img_ok": true
+  },
+  {
+   "ts": "2026-12-13T02:00:33+00:00",
+   "kind": "reply",
+   "platform": "bsky",
+   "topic": "at://did:plc:xyy",
+   "due": "",
+   "ok": true
+  },
+  {
+   "ts": "2026-12-13T02:00:35+00:00",
+   "kind": "reply",
+   "platform": "bsky",
+   "topic": "at://did:plc:2dj",
+   "due": "",
+   "ok": true
+  },
+  {
+   "ts": "2026-12-13T02:00:37+00:00",
+   "kind": "reply",
+   "platform": "bsky",
+   "topic": "at://did:plc:nfe",
+   "due": "",
+   "ok": true
+  },
+  {
+   "ts": "2026-12-13T02:00:39+00:00",
+   "kind": "reply",
+   "platform": "bsky",
+   "topic": "at://did:plc:5xy",
+   "due": "",
+   "ok": true
   }
  ],
  "channel_last": {
   "nostr30023": "2026-12-11T03:22:06+00:00",
-  "discord": "2026-12-12T03:19:34+00:00",
-  "bsky": "2026-12-12T03:19:50+00:00",
-  "mastodon": "2026-12-12T03:20:04+00:00",
-  "nostrnote": "2026-12-12T03:19:52+00:00",
-  "whop_public": "2026-12-12T03:19:49+00:00",
-  "pinterest": "2026-12-12T03:19:50+00:00",
-  "tumblr": "2026-12-10T00:53:09+00:00",
-  "whop_private": "2026-12-12T03:18:41+00:00"
+  "discord": "2026-12-13T01:59:25+00:00",
+  "bsky": "2026-12-13T01:59:59+00:00",
+  "mastodon": "2026-12-13T02:00:12+00:00",
+  "nostrnote": "2026-12-13T02:00:00+00:00",
+  "whop_public": "2026-12-13T01:59:57+00:00",
+  "pinterest": "2026-12-13T01:59:59+00:00",
+  "tumblr": "2026-12-13T01:59:41+00:00",
+  "whop_private": "2026-12-13T01:59:29+00:00"
  },
  "last_longform": "2026-12-11T03:22:24+00:00",
  "ledger": [],
@@ -5710,7 +5960,11 @@
   "at://did:plc:nfegbj52dwzsncnjh74tyqom/app.bsky.feed.post/3n4gx43w7xu2x",
   "at://did:plc:idw24otonpbhtnwwt7aij7hk/app.bsky.feed.post/3n4fw2b6at524",
   "at://did:plc:6xzenhy47kmezpzdp7imk2tb/app.bsky.feed.post/3n4f6fwqgn22f",
-  "at://did:plc:oxqtvxghyw4xk7xsijx7fr4n/app.bsky.feed.post/3n4et2iaopq2v"
+  "at://did:plc:oxqtvxghyw4xk7xsijx7fr4n/app.bsky.feed.post/3n4et2iaopq2v",
+  "at://did:plc:xyytx5vsw5seyixnfjfquiqj/app.bsky.feed.post/3n4iqhgywjk26",
+  "at://did:plc:2djkj5eq2rpukgyv7mmv6dgl/app.bsky.feed.post/3irdejgvjp5mb",
+  "at://did:plc:nfegbj52dwzsncnjh74tyqom/app.bsky.feed.post/3n4gx7dv7sb2n",
+  "at://did:plc:5xynorhnj66vufvxzay2sjmx/app.bsky.feed.post/3n4elftljrs2u"
  ],
  "reply_day": {
   "2026-11-07": {
@@ -5801,6 +6055,9 @@
    "bsky": 4
   },
   "2026-12-12": {
+   "bsky": 4
+  },
+  "2026-12-13": {
    "bsky": 4
   }
  },
@@ -6063,6 +6320,16 @@
    "pinterest": 3,
    "discord": 2,
    "whop_public": 1
+  },
+  "2026-12-13": {
+   "bsky": 3,
+   "pinterest": 3,
+   "nostrnote": 3,
+   "mastodon": 3,
+   "discord": 2,
+   "whop_private": 1,
+   "tumblr": 2,
+   "whop_public": 1
   }
  },
  "runs_today": {
@@ -6095,7 +6362,8 @@
   "2026-12-08": 1,
   "2026-12-10": 1,
   "2026-12-11": 1,
-  "2026-12-12": 1
+  "2026-12-12": 1,
+  "2026-12-13": 1
  },
  "used_ts": {
   "store-abuse-map": "2026-11-07T19:23:36+00:00",
@@ -6105,22 +6373,22 @@
   "trial-abuse": "2026-12-11T03:23:15+00:00",
   "api-key-farming": "2026-12-12T03:19:31+00:00",
   "promo-store-scan": "2026-12-03T12:35:11+00:00",
-  "http-402-crawling": "2026-11-21T10:53:13+00:00",
+  "http-402-crawling": "2026-12-13T01:59:34+00:00",
   "training-vs-search": "2026-11-27T19:27:09+00:00",
   "promo-store-free-plan": "2026-12-04T19:01:22+00:00",
   "robots-mistakes": "2026-12-06T18:43:50+00:00",
   "card-testing-pattern": "2026-12-12T03:19:27+00:00",
-  "login-stuffing": "2026-12-08T21:56:34+00:00",
+  "login-stuffing": "2026-12-13T01:58:39+00:00",
   "promo-plans-store": "2026-12-05T12:21:25+00:00",
   "crawl-logs": "2026-12-07T23:48:50+00:00",
-  "checkout-puzzle-cost": "2026-12-08T21:56:37+00:00",
+  "checkout-puzzle-cost": "2026-12-13T01:58:42+00:00",
   "pow-explained": "2026-12-12T03:19:34+00:00",
   "promo-saas-scan": "2026-12-06T18:44:28+00:00",
   "agent-keys": "2026-12-08T21:56:31+00:00",
   "verify-on-server": "2026-12-10T00:51:58+00:00",
-  "risk-score-use": "2026-12-08T21:55:57+00:00",
+  "risk-score-use": "2026-12-13T01:59:03+00:00",
   "promo-saas-integrity": "2026-12-07T23:49:31+00:00",
-  "passkeys-for-saas": "2026-12-08T21:56:22+00:00",
+  "passkeys-for-saas": "2026-12-13T01:59:25+00:00",
   "token-single-use": "2026-12-10T00:52:01+00:00",
   "promo-saas-docs": "2026-12-08T21:57:20+00:00",
   "private-access-tokens": "2026-12-10T00:53:01+00:00",
@@ -6134,16 +6402,16 @@
   "gift-card-abuse": "2026-12-12T03:19:24+00:00",
   "promo-agentpass": "2026-12-12T03:20:06+00:00",
   "honeypot-limits": "2026-11-28T18:13:46+00:00",
-  "promo-plans-publisher": "2026-11-28T18:14:37+00:00",
+  "promo-plans-publisher": "2026-12-13T02:00:14+00:00",
   "client-handover-keys": "2026-12-03T12:33:56+00:00",
   "promo-agency-scan": "2026-11-29T18:41:51+00:00",
   "accessibility-captcha": "2026-12-06T18:42:47+00:00",
   "replace-captcha-checklist": "2026-11-15T10:49:46+00:00",
   "form-endpoint-exposure": "2026-12-06T18:42:50+00:00",
   "promo-agency-enterprise": "2026-11-30T23:22:50+00:00",
-  "monitor-failure-rates": "2026-11-16T11:28:25+00:00",
+  "monitor-failure-rates": "2026-12-13T01:58:32+00:00",
   "promo-plans-agency": "2026-12-02T07:57:07+00:00",
-  "domain-allowlist": "2026-11-18T11:08:35+00:00",
+  "domain-allowlist": "2026-12-13T01:58:36+00:00",
   "signup-defence-stack": "2026-11-25T16:23:52+00:00",
   "wordpress-forms": "2026-11-25T16:23:56+00:00",
   "migrating-from-recaptcha": "2026-12-03T12:33:49+00:00",
@@ -6158,12 +6426,12 @@
   "whop_prices": "2026-11-07",
   "pinterest": "2026-11-07",
   "images": "2026-11-07",
-  "tumblr": "2026-12-12",
+  "tumblr": "2026-12-13",
   "whop_private": "2026-12-05"
  },
  "buffer_channels": {
   "b62fa971978dd910": {
-   "at": 1796959303,
+   "at": 1797127109,
    "map": {
     "mastodon": "6aef6eaae29c69a171977373",
     "pinterest": "6aef6e78e29c69a171976f1b"
@@ -6180,11 +6448,11 @@
  },
  "rail_off": {
   "whop_private": "2026-12-06T12:20:46+00:00",
-  "tumblr": "2026-12-13T00:53:10+00:00"
+  "tumblr": "2026-12-16T01:59:41+00:00"
  },
  "rail_parked": {
   "tumblr": {
-   "until": "2026-12-13T00:53:10+00:00",
+   "until": "2026-12-16T01:59:41+00:00",
    "reason": "credentials rejected by the platform (401) - the token must be re-minted by its owner before this rail can post again"
   }
  }
