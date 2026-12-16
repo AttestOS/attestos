@@ -1,0 +1,8 @@
+# Use a risk score to decide the next step, not to block
+
+channel: nostrnote
+kind: value
+
+Use a risk score to decide the next step, not to block. Low score: proceed, middle: ask for email or passkey, high: hold for review. AdaptiveDifficulty and passkeys can help SecureYourService, PreventAbuse, MitigateRisk
+
+#SaaS #AppSec
