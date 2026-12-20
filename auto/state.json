@@ -10,17 +10,17 @@
   "http-402-crawling": 4,
   "training-vs-search": 4,
   "promo-store-free-plan": 4,
-  "robots-mistakes": 3,
-  "card-testing-pattern": 7,
-  "login-stuffing": 7,
+  "robots-mistakes": 4,
+  "card-testing-pattern": 8,
+  "login-stuffing": 8,
   "promo-plans-store": 4,
   "crawl-logs": 3,
   "checkout-puzzle-cost": 8,
-  "pow-explained": 7,
-  "promo-saas-scan": 3,
+  "pow-explained": 8,
+  "promo-saas-scan": 4,
   "agent-keys": 3,
   "verify-on-server": 8,
-  "risk-score-use": 7,
+  "risk-score-use": 8,
   "promo-saas-integrity": 3,
   "passkeys-for-saas": 7,
   "token-single-use": 8,
@@ -7222,18 +7222,242 @@
    "topic": "at://did:plc:l5m",
    "due": "",
    "ok": true
+  },
+  {
+   "ts": "2026-12-20T15:40:31+00:00",
+   "kind": "value",
+   "platform": "pinterest",
+   "topic": "card-testing-pattern",
+   "due": "2026-12-20T15:55:00Z",
+   "ok": true,
+   "live": true,
+   "img": "https://attestos-edge.proofhand.workers.dev/api/press/img/8be9b8ae9f05e13447d7c3cbdae46e871f51edb9388fcfacc95885daf5ccf8c0.png",
+   "img_src": "card",
+   "img_ok": true
+  },
+  {
+   "ts": "2026-12-20T15:40:34+00:00",
+   "kind": "value",
+   "platform": "pinterest",
+   "topic": "login-stuffing",
+   "due": "2026-12-20T16:35:00Z",
+   "ok": true,
+   "live": true,
+   "img": "https://attestos-edge.proofhand.workers.dev/api/press/img/9e1bd39c6fd3bbc8bb40dce0721fba48aca14385003ca9e64f3b309f2ea14553.png",
+   "img_src": "card",
+   "img_ok": true
+  },
+  {
+   "ts": "2026-12-20T15:40:42+00:00",
+   "kind": "value",
+   "platform": "bsky",
+   "topic": "pow-explained",
+   "due": "",
+   "ok": true,
+   "live": true,
+   "img": "upload",
+   "img_src": "card",
+   "img_ok": true
+  },
+  {
+   "ts": "2026-12-20T15:40:44+00:00",
+   "kind": "value",
+   "platform": "nostrnote",
+   "topic": "pow-explained",
+   "due": "",
+   "ok": true,
+   "live": true,
+   "img": "https://attestos-edge.proofhand.workers.dev/api/press/img/d896c90dc828ddc751a3716a39f0dab75f3e6fc7bd49e0f846bcda5ca112b803.png",
+   "img_src": "card",
+   "img_ok": true
+  },
+  {
+   "ts": "2026-12-20T15:40:57+00:00",
+   "kind": "value",
+   "platform": "mastodon",
+   "topic": "pow-explained",
+   "due": "",
+   "ok": true,
+   "live": true,
+   "img": "upload",
+   "img_src": "card",
+   "img_ok": true
+  },
+  {
+   "ts": "2026-12-20T15:41:00+00:00",
+   "kind": "value",
+   "platform": "discord",
+   "topic": "pow-explained",
+   "due": "",
+   "ok": true,
+   "live": true,
+   "img": "https://attestos-edge.proofhand.workers.dev/api/press/img/62fcd4ff85ff48f6bbda249a4cd3685e559e22e33657a06cc230f4f4e69b7b41.png",
+   "img_src": "card",
+   "img_ok": true
+  },
+  {
+   "ts": "2026-12-20T15:41:18+00:00",
+   "kind": "value",
+   "platform": "bsky",
+   "topic": "risk-score-use",
+   "due": "",
+   "ok": true,
+   "live": true,
+   "img": "upload",
+   "img_src": "card",
+   "img_ok": true
+  },
+  {
+   "ts": "2026-12-20T15:41:19+00:00",
+   "kind": "value",
+   "platform": "nostrnote",
+   "topic": "risk-score-use",
+   "due": "",
+   "ok": true,
+   "live": true,
+   "img": "https://attestos-edge.proofhand.workers.dev/api/press/img/59dafdbea0ed588fb15e7583f14dd836a15530e8c0b65ccecd82261b368f99f0.png",
+   "img_src": "card",
+   "img_ok": true
+  },
+  {
+   "ts": "2026-12-20T15:41:32+00:00",
+   "kind": "value",
+   "platform": "mastodon",
+   "topic": "risk-score-use",
+   "due": "",
+   "ok": true,
+   "live": true,
+   "img": "upload",
+   "img_src": "card",
+   "img_ok": true
+  },
+  {
+   "ts": "2026-12-20T15:41:35+00:00",
+   "kind": "value",
+   "platform": "discord",
+   "topic": "risk-score-use",
+   "due": "",
+   "ok": true,
+   "live": true,
+   "img": "https://attestos-edge.proofhand.workers.dev/api/press/img/05c1261f404858c3fb9cc2ee08ac3c5aae9fb9b3332acfbab5dbe9a8a3cd7605.png",
+   "img_src": "card",
+   "img_ok": true
+  },
+  {
+   "ts": "2026-12-20T15:41:40+00:00",
+   "kind": "value",
+   "platform": "whop_private",
+   "topic": "robots-mistakes",
+   "due": "",
+   "ok": true,
+   "live": true,
+   "img": "https://attestos-edge.proofhand.workers.dev/api/press/img/97a774b50e50efe9b7da7fc32a6fa048a14c5a8b6e2255c8756e6f0ce13fbd26.png",
+   "img_src": "card",
+   "img_ok": true
+  },
+  {
+   "ts": "2026-12-20T15:41:59+00:00",
+   "kind": "promo",
+   "platform": "whop_public",
+   "topic": "promo-saas-scan",
+   "due": "",
+   "ok": true,
+   "live": true,
+   "img": "https://attestos-edge.proofhand.workers.dev/api/press/img/6187513e068113e205018ba3080ad4bfa6c8f5269ecdbab098b9eea8a66ba0d0.png",
+   "img_src": "card",
+   "img_ok": true
+  },
+  {
+   "ts": "2026-12-20T15:41:59+00:00",
+   "kind": "promo",
+   "platform": "pinterest",
+   "topic": "promo-saas-scan",
+   "due": "2026-12-20T15:56:00Z",
+   "ok": true,
+   "live": true,
+   "img": "https://attestos-edge.proofhand.workers.dev/api/press/img/fcff8eab288a36eea7b9e176b8b5b37e1a2db3d1b62086ae8d45a318b244fdf6.png",
+   "img_src": "card",
+   "img_ok": true
+  },
+  {
+   "ts": "2026-12-20T15:42:01+00:00",
+   "kind": "promo",
+   "platform": "bsky",
+   "topic": "promo-saas-scan",
+   "due": "",
+   "ok": true,
+   "live": true,
+   "img": "upload",
+   "img_src": "card",
+   "img_ok": true
+  },
+  {
+   "ts": "2026-12-20T15:42:03+00:00",
+   "kind": "promo",
+   "platform": "nostrnote",
+   "topic": "promo-saas-scan",
+   "due": "",
+   "ok": true,
+   "live": true,
+   "img": "https://attestos-edge.proofhand.workers.dev/api/press/img/81522d869eb07911be975151d61b44b274c7f1b8812bfd28344e5f14de33c2f8.png",
+   "img_src": "card",
+   "img_ok": true
+  },
+  {
+   "ts": "2026-12-20T15:42:15+00:00",
+   "kind": "promo",
+   "platform": "mastodon",
+   "topic": "promo-saas-scan",
+   "due": "",
+   "ok": true,
+   "live": true,
+   "img": "upload",
+   "img_src": "card",
+   "img_ok": true
+  },
+  {
+   "ts": "2026-12-20T15:42:37+00:00",
+   "kind": "reply",
+   "platform": "bsky",
+   "topic": "at://did:plc:vtr",
+   "due": "",
+   "ok": true
+  },
+  {
+   "ts": "2026-12-20T15:42:39+00:00",
+   "kind": "reply",
+   "platform": "bsky",
+   "topic": "at://did:plc:zdk",
+   "due": "",
+   "ok": true
+  },
+  {
+   "ts": "2026-12-20T15:42:41+00:00",
+   "kind": "reply",
+   "platform": "bsky",
+   "topic": "at://did:plc:nfe",
+   "due": "",
+   "ok": true
+  },
+  {
+   "ts": "2026-12-20T15:42:44+00:00",
+   "kind": "reply",
+   "platform": "bsky",
+   "topic": "at://did:plc:ecr",
+   "due": "",
+   "ok": true
   }
  ],
  "channel_last": {
   "nostr30023": "2026-12-18T16:13:23+00:00",
-  "discord": "2026-12-19T15:28:08+00:00",
-  "bsky": "2026-12-19T15:28:39+00:00",
-  "mastodon": "2026-12-19T15:28:53+00:00",
-  "nostrnote": "2026-12-19T15:28:40+00:00",
-  "whop_public": "2026-12-19T15:28:38+00:00",
-  "pinterest": "2026-12-19T15:28:39+00:00",
+  "discord": "2026-12-20T15:41:35+00:00",
+  "bsky": "2026-12-20T15:42:01+00:00",
+  "mastodon": "2026-12-20T15:42:15+00:00",
+  "nostrnote": "2026-12-20T15:42:03+00:00",
+  "whop_public": "2026-12-20T15:41:59+00:00",
+  "pinterest": "2026-12-20T15:42:01+00:00",
   "tumblr": "2026-12-19T15:28:22+00:00",
-  "whop_private": "2026-12-19T15:28:13+00:00"
+  "whop_private": "2026-12-20T15:41:40+00:00"
  },
  "last_longform": "2026-12-18T16:13:36+00:00",
  "ledger": [],
@@ -7385,7 +7609,11 @@
   "at://did:plc:2eog6sp5d2lfuoemhyj5snwe/app.bsky.feed.post/3n4zeklpih325",
   "at://did:plc:dlbc3avrnjnjuocd5dmczn3j/app.bsky.feed.post/3n4y22sf5ns2d",
   "at://did:plc:4wpptp3mvm4cjpvwprk4w4yj/app.bsky.feed.post/3n4xxpvzmft2x",
-  "at://did:plc:l5mibzrg5hmqh4gvgas27cgk/app.bsky.feed.post/3n4xs7xl6i72g"
+  "at://did:plc:l5mibzrg5hmqh4gvgas27cgk/app.bsky.feed.post/3n4xs7xl6i72g",
+  "at://did:plc:vtreea6emylw3vof5vdrq6c4/app.bsky.feed.post/3n53v7wa5ok22",
+  "at://did:plc:zdkq5dgmqrtrk5bjxgqlythp/app.bsky.feed.post/3n53qqwy5222g",
+  "at://did:plc:nfegbj52dwzsncnjh74tyqom/app.bsky.feed.post/3n4zt6t7kwx2b",
+  "at://did:plc:ecrneulricwl66jrindaxsak/app.bsky.feed.post/3n4xpwkfe3ci3"
  ],
  "reply_day": {
   "2026-11-07": {
@@ -7497,6 +7725,9 @@
    "bsky": 4
   },
   "2026-12-19": {
+   "bsky": 4
+  },
+  "2026-12-20": {
    "bsky": 4
   }
  },
@@ -7826,6 +8057,15 @@
    "whop_private": 1,
    "tumblr": 2,
    "whop_public": 1
+  },
+  "2026-12-20": {
+   "pinterest": 3,
+   "bsky": 3,
+   "nostrnote": 3,
+   "mastodon": 3,
+   "discord": 2,
+   "whop_private": 1,
+   "whop_public": 1
   }
  },
  "runs_today": {
@@ -7865,7 +8105,8 @@
   "2026-12-16": 2,
   "2026-12-17": 1,
   "2026-12-18": 1,
-  "2026-12-19": 1
+  "2026-12-19": 1,
+  "2026-12-20": 1
  },
  "used_ts": {
   "store-abuse-map": "2026-11-07T19:23:36+00:00",
@@ -7878,17 +8119,17 @@
   "http-402-crawling": "2026-12-18T16:14:20+00:00",
   "training-vs-search": "2026-12-19T15:28:14+00:00",
   "promo-store-free-plan": "2026-12-18T16:15:14+00:00",
-  "robots-mistakes": "2026-12-15T07:37:05+00:00",
-  "card-testing-pattern": "2026-12-16T04:44:50+00:00",
-  "login-stuffing": "2026-12-16T19:54:44+00:00",
+  "robots-mistakes": "2026-12-20T15:41:45+00:00",
+  "card-testing-pattern": "2026-12-20T15:40:32+00:00",
+  "login-stuffing": "2026-12-20T15:40:35+00:00",
   "promo-plans-store": "2026-12-19T15:28:56+00:00",
   "crawl-logs": "2026-12-15T07:37:28+00:00",
   "checkout-puzzle-cost": "2026-12-17T16:30:55+00:00",
-  "pow-explained": "2026-12-16T04:44:57+00:00",
-  "promo-saas-scan": "2026-12-06T18:44:28+00:00",
+  "pow-explained": "2026-12-20T15:41:00+00:00",
+  "promo-saas-scan": "2026-12-20T15:42:18+00:00",
   "agent-keys": "2026-12-16T04:44:19+00:00",
   "verify-on-server": "2026-12-17T16:30:59+00:00",
-  "risk-score-use": "2026-12-16T19:54:41+00:00",
+  "risk-score-use": "2026-12-20T15:41:36+00:00",
   "promo-saas-integrity": "2026-12-07T23:49:31+00:00",
   "passkeys-for-saas": "2026-12-17T16:30:19+00:00",
   "token-single-use": "2026-12-18T16:14:26+00:00",
@@ -7929,12 +8170,12 @@
   "whop_prices": "2026-11-07",
   "pinterest": "2026-11-07",
   "images": "2026-11-07",
-  "tumblr": "2026-12-19",
+  "tumblr": "2026-12-20",
   "whop_private": "2026-12-05"
  },
  "buffer_channels": {
   "b62fa971978dd910": {
-   "at": 1797610370,
+   "at": 1797781229,
    "map": {
     "mastodon": "6aef6eaae29c69a171977373",
     "pinterest": "6aef6e78e29c69a171976f1b"
