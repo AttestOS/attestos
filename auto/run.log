@@ -2343,3 +2343,55 @@
 {"ts": "2026-12-24T17:16:39+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "reply", "channel": "bsky"}
 {"ts": "2026-12-24T17:16:39+00:00", "ev": "reply_sent", "platform": "bsky", "target": "at://did:plc:2dj"}
 {"ts": "2026-12-24T17:16:40+00:00", "ev": "rail_alert_sent", "status": 200, "rails": ["tumblr", "tumblr"]}
+{"ts": "2026-12-25T17:13:09+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "longform", "channel": "nostr30023"}
+{"ts": "2026-12-25T17:13:16+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "value", "channel": "whop_private"}
+{"ts": "2026-12-25T17:13:29+00:00", "ev": "published", "channel": "nostr30023", "topic": "agency-bot-defence-playbook", "live": true}
+{"ts": "2026-12-25T17:13:34+00:00", "ev": "whop_readback_reformatted", "id": "post_1CiNpSx8YZ8ke5hhRYuQ3F", "kept": 1187, "want": 1184}
+{"ts": "2026-12-25T17:13:34+00:00", "ev": "published", "channel": "whop_private", "topic": "agency-bot-defence-playbook", "live": true}
+{"ts": "2026-12-25T17:13:35+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "value", "channel": "bsky"}
+{"ts": "2026-12-25T17:13:36+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "value", "channel": "nostrnote"}
+{"ts": "2026-12-25T17:13:38+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "value", "channel": "mastodon"}
+{"ts": "2026-12-25T17:13:40+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "value", "channel": "discord"}
+{"ts": "2026-12-25T17:13:41+00:00", "ev": "bsky_session", "mode": "create"}
+{"ts": "2026-12-25T17:13:43+00:00", "ev": "published", "channel": "bsky", "topic": "passkeys-for-saas", "live": true}
+{"ts": "2026-12-25T17:13:55+00:00", "ev": "published", "channel": "nostrnote", "topic": "passkeys-for-saas", "live": true}
+{"ts": "2026-12-25T17:13:57+00:00", "ev": "published", "channel": "mastodon", "topic": "passkeys-for-saas", "live": true}
+{"ts": "2026-12-25T17:13:58+00:00", "ev": "published", "channel": "discord", "topic": "passkeys-for-saas", "live": true}
+{"ts": "2026-12-25T17:13:59+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "value", "channel": "bsky"}
+{"ts": "2026-12-25T17:14:01+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "value", "channel": "nostrnote"}
+{"ts": "2026-12-25T17:14:03+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "value", "channel": "mastodon"}
+{"ts": "2026-12-25T17:14:05+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "value", "channel": "discord"}
+{"ts": "2026-12-25T17:14:05+00:00", "ev": "bsky_session", "mode": "refresh"}
+{"ts": "2026-12-25T17:14:07+00:00", "ev": "published", "channel": "bsky", "topic": "adaptive-difficulty", "live": true}
+{"ts": "2026-12-25T17:14:19+00:00", "ev": "published", "channel": "nostrnote", "topic": "adaptive-difficulty", "live": true}
+{"ts": "2026-12-25T17:14:20+00:00", "ev": "published", "channel": "mastodon", "topic": "adaptive-difficulty", "live": true}
+{"ts": "2026-12-25T17:14:21+00:00", "ev": "published", "channel": "discord", "topic": "adaptive-difficulty", "live": true}
+{"ts": "2026-12-25T17:14:22+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "value", "channel": "pinterest"}
+{"ts": "2026-12-25T17:14:23+00:00", "ev": "published", "channel": "pinterest", "topic": "checkout-puzzle-cost", "live": true}
+{"ts": "2026-12-25T17:14:25+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "value", "channel": "pinterest"}
+{"ts": "2026-12-25T17:14:26+00:00", "ev": "published", "channel": "pinterest", "topic": "verify-on-server", "live": true}
+{"ts": "2026-12-25T17:14:28+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "promo", "channel": "whop_public"}
+{"ts": "2026-12-25T17:14:31+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "promo", "channel": "pinterest"}
+{"ts": "2026-12-25T17:14:33+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "promo", "channel": "bsky"}
+{"ts": "2026-12-25T17:14:33+00:00", "ev": "rejected", "channel": "bsky", "topic": "promo-agentpass", "attempt": 1, "problems": ["bsky: promo with no pointer link is just vibes"]}
+{"ts": "2026-12-25T17:14:34+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "promo", "channel": "bsky"}
+{"ts": "2026-12-25T17:14:34+00:00", "ev": "rejected", "channel": "bsky", "topic": "promo-agentpass", "attempt": 2, "problems": ["bsky: promo with no pointer link is just vibes"]}
+{"ts": "2026-12-25T17:14:36+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "promo", "channel": "nostrnote"}
+{"ts": "2026-12-25T17:14:36+00:00", "ev": "rejected", "channel": "nostrnote", "topic": "promo-agentpass", "attempt": 1, "problems": ["nostrnote: promo with no pointer link is just vibes"]}
+{"ts": "2026-12-25T17:14:38+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "promo", "channel": "nostrnote"}
+{"ts": "2026-12-25T17:14:38+00:00", "ev": "rejected", "channel": "nostrnote", "topic": "promo-agentpass", "attempt": 2, "problems": ["nostrnote: promo with no pointer link is just vibes"]}
+{"ts": "2026-12-25T17:14:40+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "promo", "channel": "mastodon"}
+{"ts": "2026-12-25T17:14:40+00:00", "ev": "rejected", "channel": "mastodon", "topic": "promo-agentpass", "attempt": 1, "problems": ["mastodon: promo with no pointer link is just vibes"]}
+{"ts": "2026-12-25T17:14:42+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "promo", "channel": "mastodon"}
+{"ts": "2026-12-25T17:14:42+00:00", "ev": "rejected", "channel": "mastodon", "topic": "promo-agentpass", "attempt": 2, "problems": ["mastodon: promo with no pointer link is just vibes"]}
+{"ts": "2026-12-25T17:14:42+00:00", "ev": "published", "channel": "whop_public", "topic": "promo-agentpass", "live": true}
+{"ts": "2026-12-25T17:14:43+00:00", "ev": "published", "channel": "pinterest", "topic": "promo-agentpass", "live": true}
+{"ts": "2026-12-25T17:15:04+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "reply", "channel": "bsky"}
+{"ts": "2026-12-25T17:15:04+00:00", "ev": "reply_sent", "platform": "bsky", "target": "at://did:plc:ti3"}
+{"ts": "2026-12-25T17:15:06+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "reply", "channel": "bsky"}
+{"ts": "2026-12-25T17:15:07+00:00", "ev": "reply_sent", "platform": "bsky", "target": "at://did:plc:nwc"}
+{"ts": "2026-12-25T17:15:08+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "reply", "channel": "bsky"}
+{"ts": "2026-12-25T17:15:08+00:00", "ev": "reply_sent", "platform": "bsky", "target": "at://did:plc:2dj"}
+{"ts": "2026-12-25T17:15:10+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "reply", "channel": "bsky"}
+{"ts": "2026-12-25T17:15:10+00:00", "ev": "reply_sent", "platform": "bsky", "target": "at://did:plc:yod"}
+{"ts": "2026-12-25T17:15:10+00:00", "ev": "rail_alert_sent", "status": 200, "rails": ["tumblr"]}
