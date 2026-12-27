@@ -1,0 +1,6 @@
+# Free-trial abuse is a signup-form problem
+
+channel: nostrnote
+kind: value
+
+Free-trial abuse comes through the same signup form as honest users. Email verification alone doesn't stop repeat trials. Adding a cost per signup, like proof of work, can help. Risk scores and passkeys can also be used to prevent abuse AdaptiveDifficulty #PreventAbuse #SaaSProtection
