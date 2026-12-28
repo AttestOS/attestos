@@ -2509,3 +2509,52 @@
 {"ts": "2026-12-27T16:58:41+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "reply", "channel": "bsky"}
 {"ts": "2026-12-27T16:58:41+00:00", "ev": "reply_sent", "platform": "bsky", "target": "at://did:plc:nfe"}
 {"ts": "2026-12-27T16:58:41+00:00", "ev": "rail_alert_sent", "status": 200, "rails": ["tumblr", "tumblr"]}
+{"ts": "2026-12-28T20:47:18+00:00", "ev": "buffer_discovered", "services": ["mastodon", "pinterest"], "boards": ["AttestoS"]}
+{"ts": "2026-12-28T20:47:20+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "value", "channel": "bsky"}
+{"ts": "2026-12-28T20:47:21+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "value", "channel": "nostrnote"}
+{"ts": "2026-12-28T20:47:23+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "value", "channel": "mastodon"}
+{"ts": "2026-12-28T20:47:26+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "value", "channel": "discord"}
+{"ts": "2026-12-28T20:47:27+00:00", "ev": "bsky_session", "mode": "create"}
+{"ts": "2026-12-28T20:47:28+00:00", "ev": "published", "channel": "bsky", "topic": "pow-explained", "live": true}
+{"ts": "2026-12-28T20:47:40+00:00", "ev": "published", "channel": "nostrnote", "topic": "pow-explained", "live": true}
+{"ts": "2026-12-28T20:47:43+00:00", "ev": "published", "channel": "mastodon", "topic": "pow-explained", "live": true}
+{"ts": "2026-12-28T20:47:44+00:00", "ev": "published", "channel": "discord", "topic": "pow-explained", "live": true}
+{"ts": "2026-12-28T20:47:46+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "value", "channel": "bsky"}
+{"ts": "2026-12-28T20:47:49+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "value", "channel": "nostrnote"}
+{"ts": "2026-12-28T20:47:50+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "value", "channel": "mastodon"}
+{"ts": "2026-12-28T20:47:53+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "value", "channel": "discord"}
+{"ts": "2026-12-28T20:47:53+00:00", "ev": "bsky_session", "mode": "refresh"}
+{"ts": "2026-12-28T20:47:55+00:00", "ev": "published", "channel": "bsky", "topic": "risk-score-use", "live": true}
+{"ts": "2026-12-28T20:48:07+00:00", "ev": "published", "channel": "nostrnote", "topic": "risk-score-use", "live": true}
+{"ts": "2026-12-28T20:48:09+00:00", "ev": "published", "channel": "mastodon", "topic": "risk-score-use", "live": true}
+{"ts": "2026-12-28T20:48:09+00:00", "ev": "published", "channel": "discord", "topic": "risk-score-use", "live": true}
+{"ts": "2026-12-28T20:48:14+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "value", "channel": "whop_private"}
+{"ts": "2026-12-28T20:48:20+00:00", "ev": "whop_readback_reformatted", "id": "post_1CiUnFZYbtYoq25UDXH5NV", "kept": 1123, "want": 1120}
+{"ts": "2026-12-28T20:48:20+00:00", "ev": "published", "channel": "whop_private", "topic": "agent-keys", "live": true}
+{"ts": "2026-12-28T20:48:21+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "value", "channel": "pinterest"}
+{"ts": "2026-12-28T20:48:23+00:00", "ev": "published", "channel": "pinterest", "topic": "card-testing-pattern", "live": true}
+{"ts": "2026-12-28T20:48:25+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "value", "channel": "pinterest"}
+{"ts": "2026-12-28T20:48:26+00:00", "ev": "published", "channel": "pinterest", "topic": "login-stuffing", "live": true}
+{"ts": "2026-12-28T20:48:28+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "promo", "channel": "whop_public"}
+{"ts": "2026-12-28T20:48:30+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "promo", "channel": "pinterest"}
+{"ts": "2026-12-28T20:48:32+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "promo", "channel": "bsky"}
+{"ts": "2026-12-28T20:48:32+00:00", "ev": "rejected", "channel": "bsky", "topic": "promo-agency-enterprise", "attempt": 1, "problems": ["bsky: promo with no pointer link is just vibes"]}
+{"ts": "2026-12-28T20:48:33+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "promo", "channel": "bsky"}
+{"ts": "2026-12-28T20:48:33+00:00", "ev": "rejected", "channel": "bsky", "topic": "promo-agency-enterprise", "attempt": 2, "problems": ["bsky: promo with no pointer link is just vibes"]}
+{"ts": "2026-12-28T20:48:35+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "promo", "channel": "nostrnote"}
+{"ts": "2026-12-28T20:48:35+00:00", "ev": "rejected", "channel": "nostrnote", "topic": "promo-agency-enterprise", "attempt": 1, "problems": ["nostrnote: 311 chars over 300"]}
+{"ts": "2026-12-28T20:48:37+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "promo", "channel": "nostrnote"}
+{"ts": "2026-12-28T20:48:37+00:00", "ev": "rejected", "channel": "nostrnote", "topic": "promo-agency-enterprise", "attempt": 2, "problems": ["nostrnote: promo with no pointer link is just vibes"]}
+{"ts": "2026-12-28T20:48:38+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "promo", "channel": "mastodon"}
+{"ts": "2026-12-28T20:48:39+00:00", "ev": "published", "channel": "whop_public", "topic": "promo-agency-enterprise", "live": true}
+{"ts": "2026-12-28T20:48:40+00:00", "ev": "published", "channel": "pinterest", "topic": "promo-agency-enterprise", "live": true}
+{"ts": "2026-12-28T20:48:45+00:00", "ev": "published", "channel": "mastodon", "topic": "promo-agency-enterprise", "live": true}
+{"ts": "2026-12-28T20:49:05+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "reply", "channel": "bsky"}
+{"ts": "2026-12-28T20:49:05+00:00", "ev": "reply_sent", "platform": "bsky", "target": "at://did:plc:7rl"}
+{"ts": "2026-12-28T20:49:07+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "reply", "channel": "bsky"}
+{"ts": "2026-12-28T20:49:07+00:00", "ev": "reply_sent", "platform": "bsky", "target": "at://did:plc:2dj"}
+{"ts": "2026-12-28T20:49:08+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "reply", "channel": "bsky"}
+{"ts": "2026-12-28T20:49:09+00:00", "ev": "reply_sent", "platform": "bsky", "target": "at://did:plc:3im"}
+{"ts": "2026-12-28T20:49:10+00:00", "ev": "author", "provider": "cloudflare-ai", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "kind": "reply", "channel": "bsky"}
+{"ts": "2026-12-28T20:49:10+00:00", "ev": "reply_sent", "platform": "bsky", "target": "at://did:plc:mi4"}
+{"ts": "2026-12-28T20:49:11+00:00", "ev": "rail_alert_sent", "status": 200, "rails": ["tumblr"]}
