@@ -1,22 +1,17 @@
 import { IMG_KEEP_DAYS } from "./press/hooks";
 import type { Env } from "./env";
 import { getSetting, logError, run } from "./lib/db";
-import { budgetState } from "./lib/quota";
 import { processOutbox } from "./mail/outbox";
-import { outreachTick, pollReplies } from "./outreach";
 import { refreshCrawlerRanges } from "./agents";
 import { refreshIssuerKeys } from "./pat";
 
 /** Two cron triggers (the free plan allows 5 per account; TightBucket uses 2):
- *   every 10 minutes  → queue outreach within lane caps, send the outbox, and every 3rd run poll replies (IMAP)
+ *   every 10 minutes  → send queued transactional mail (verify / reset / notice)
  *   daily 03:17 UTC   → retention purges, verified-crawler IP ranges (AgentPass), Privacy Pass issuer keys */
 export async function runCron(cron: string, env: Env) {
   try {
     if (cron === "17 3 * * *") return await daily(env);
-    const slot = Math.floor(Date.now() / 600_000);
-    if (!(await budgetState(env)).over) await outreachTick(env);
     await processOutbox(env, { max: 12, deadlineMs: 20_000 });
-    if (slot % 3 === 0) await pollReplies(env);
     // Bootstrap after a fresh deploy: the daily job normally refreshes these (one settings read each, no writes).
     if (!(await getSetting(env, "crawler_ranges"))) await refreshCrawlerRanges(env);
     if (!(await getSetting(env, "pat_keys"))) await refreshIssuerKeys(env);

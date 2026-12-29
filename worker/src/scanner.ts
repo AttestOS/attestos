@@ -92,15 +92,6 @@ export function pageKind(html: string, url: string): "signup" | "login" | "conta
   if (/contact|support|demo|quote/.test(p) || /<textarea/i.test(html)) return "contact";
   return p === "/" ? "home" : "other";
 }
-export function findEmails(html: string, domain: string): string[] {
-  const out = new Set<string>();
-  const decoded = html.replace(/&#64;|&commat;|\[at\]|\(at\)/gi, "@");
-  for (const m of decoded.matchAll(/mailto:([^"'?\s>]+)/gi)) { try { out.add(decodeURIComponent(m[1]).toLowerCase()); } catch { /* ignore */ } }
-  for (const m of decoded.matchAll(/\b[a-z0-9._%+-]{1,64}@[a-z0-9.-]+\.[a-z]{2,24}\b/gi)) out.add(m[0].toLowerCase());
-  const base = domain.replace(/^www\./, "");
-  return [...out].filter((e) => isEmail(e) && !/\.(png|jpe?g|gif|webp|svg)$/i.test(e) && !/example\.|sentry|wixpress|noreply|no-reply|donotreply/i.test(e) && e.split("@")[1].endsWith(base)).slice(0, 10);
-}
-
 async function fetchText(url: string, max = 1_000_000, timeoutMs = 8000): Promise<{ status: number; url: string; headers: Headers; text: string } | null> {
   try {
     const res = await fetch(url, { redirect: "follow", headers: { "user-agent": "AttestOS-Scanner/1.0 (+https://attestos-edge.proofhand.workers.dev/scanner/)", accept: "text/html,text/plain;q=0.9,*/*;q=0.5" }, signal: AbortSignal.timeout(timeoutMs) });
@@ -161,7 +152,6 @@ export async function scan(url: URL) {
   return {
     url: final.toString(), domain: final.hostname, status: page.status, kind, forms, vendors, bots, headers,
     robots: robotsOk ? "found" : "missing", security_txt: hasSecTxt, score: Math.max(0, score), findings,
-    emails: findEmails(html, final.hostname),
     scanned_at: new Date().toISOString(),
   };
 }
@@ -172,7 +162,7 @@ export async function scannerRoute(req: Request, env: Env, ctx: ExecutionContext
     if (await limited(env.SCAN_RL, req, "scan")) throw new HttpError(429, "A few scans a minute at most. Try again shortly.");
     const b = await readObject(req, 2048);
     const r = await scan(targetUrl(str(b.url, 500)));
-    const { emails: _e, ...pub } = r; // published addresses are only used by the outreach pipeline, never shown
+    const pub = r; // scan reports never carry harvested addresses (outreach pipeline removed 2026-12-29)
     let id: string | null = null;
     if (!(await budgetState(env)).tight) {
       id = randomId(12);

@@ -52,9 +52,6 @@ enabled = true
 [vars]
 SITE_URL = "https://attestos-edge.proofhand.workers.dev"
 BRAND = "AttestOS"
-# OWNER_NAME signs outreach ("Sam, AttestOS"); POSTAL_ADDRESS is REQUIRED before cold outreach can send (CAN-SPAM).
-OWNER_NAME = "Courage"
-POSTAL_ADDRESS = "Jacaranda Labs, P.O. Box 900, Bulawayo, Zimbabwe"
 # Mail lanes: personal Gmail over SMTP 465 + IMAP 993 with an app password (docs/GMAIL.md; no Google Cloud account).
 # Secrets MAILBOX_GM1_USER (Gmail address) and MAILBOX_GM1_PASS (16-character app password).
 # cold = first touches + follow-ups per day, transactional = verify/reset/notice per day, hourly = everything
@@ -76,5 +73,5 @@ PAT_ISSUERS = '["demo-pat.issuer.cloudflare.com"]'
 
 # Secrets (wrangler secret put NAME):
 # APP_SECRET (≥32 chars), OWNER_PASSWORD_HASH (node scripts/owner-password.mjs), WHOP_WEBHOOK_SECRET,
-# AO_OPS_TOKEN (prospects workflow), AO_PRESS_TOKEN (distribution mesh), NTFY_TOPIC (optional phone push),
+# AO_PRESS_TOKEN (distribution mesh), NTFY_TOPIC (optional phone push),
 # MAILBOX_GM1_USER, MAILBOX_GM1_PASS

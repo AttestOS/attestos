@@ -9,7 +9,6 @@ import { laneCounts, laneState, lanes, saveLaneState } from "./mail/lanes";
 import { refreshPlan } from "./accounts";
 import { parsePlans } from "./plans";
 import { invalidateSites } from "./sites";
-import { outreachStatus } from "./outreach";
 import { safeJson, thisMonth } from "./lib/util";
 import { pressOverview, setMeshOverride, setPressControl, setPressKey } from "./press/hooks";
 
@@ -42,7 +41,7 @@ export async function adminRoute(req: Request, env: Env, path: string): Promise<
       const month = `${new Date().toISOString().slice(0, 7)}-01`;
       const quota = await budgetState(env);
       const laneInfo = [];
-      for (const l of lanes(env)) laneInfo.push({ id: l.id, user: l.user, caps: { cold: l.cold, transactional: l.transactional, hourly: l.hourly }, state: await laneState(env, l.id), sent: await laneCounts(env, l.id) });
+      for (const l of lanes(env)) laneInfo.push({ id: l.id, user: l.user, caps: { transactional: l.transactional, hourly: l.hourly }, state: await laneState(env, l.id), sent: await laneCounts(env, l.id) });
       return json({
         accounts: await n("SELECT COUNT(*) AS n FROM accounts"),
         paying: await n("SELECT COUNT(*) AS n FROM accounts WHERE plan != 'free'"),
@@ -53,11 +52,10 @@ export async function adminRoute(req: Request, env: Env, path: string): Promise<
         leads: await n("SELECT COUNT(*) AS n FROM leads"),
         quota: { ...quota, budgets: budgets(env) },
         lanes: laneInfo,
-        outreach: await outreachStatus(env),
         errors: await all(env, "SELECT at, scope, message FROM errors ORDER BY id DESC LIMIT 20"),
         config: {
           app_secret: !!env.APP_SECRET && env.APP_SECRET.length >= 32, whop_webhook: !!env.WHOP_WEBHOOK_SECRET, whop_plans: Object.keys(safeJson<Record<string, unknown>>(env.WHOP_PLAN_MAP, {})).length > 0,
-          postal_address: !!env.POSTAL_ADDRESS, ops_token: !!env.AO_OPS_TOKEN, press_token: !!env.AO_PRESS_TOKEN, ntfy: !!env.NTFY_TOPIC,
+          press_token: !!env.AO_PRESS_TOKEN, ntfy: !!env.NTFY_TOPIC,
           checkout: ["INTEGRITY", "HARDWARE", "AGENT", "ENTERPRISE"].filter((p) => !!env[`WHOP_CHECKOUT_${p}`]),
         },
       }, 200, { "cache-control": "no-store" });
@@ -68,11 +66,6 @@ export async function adminRoute(req: Request, env: Env, path: string): Promise<
         (SELECT COUNT(*) FROM sites s WHERE s.account_id = a.id) AS sites FROM accounts a WHERE a.email LIKE ? ORDER BY a.created_at DESC LIMIT 200`, s) });
     }
     case "GET leads": return json({ leads: await all(env, "SELECT email, domain, scan_id, source, created_at FROM leads ORDER BY id DESC LIMIT 300") });
-    case "GET prospects": {
-      const st = str(q.get("status"), 20);
-      return json({ prospects: await all(env, `SELECT domain, page_url, vendor, page_kind, contact_email, contact_source, status, first_sent_at, follow_sent_at, replied_at, last_error, created_at
-        FROM prospects ${st ? "WHERE status = ?" : ""} ORDER BY created_at DESC LIMIT 300`, ...(st ? [st] : [])) });
-    }
     case "GET outbox": return json({ outbox: await all(env, "SELECT id, to_email, subject, kind, status, attempts, lane, error, created_at, sent_at FROM outbox ORDER BY id DESC LIMIT 200") });
     case "GET press": {
       const clicks = await all<{ key: string; n: number }>(env, "SELECT key, n FROM usage WHERE key LIKE 'go:%' AND period = ? ORDER BY n DESC LIMIT 100", thisMonth());
@@ -85,15 +78,6 @@ export async function adminRoute(req: Request, env: Env, path: string): Promise<
     case "POST press/keys": {
       const b = await readObject(req, 8192);
       return json({ ok: true, ...(await setPressKey(env, str(b.name, 60), b.value)) });
-    }
-    case "GET settings": return json({ outreach_enabled: (await getSetting(env, "outreach_enabled")) === "1" });
-    case "POST settings": {
-      const b = await readObject(req, 1024);
-      if (b.outreach_enabled !== undefined) {
-        if (b.outreach_enabled && !env.POSTAL_ADDRESS) throw new HttpError(400, "Set the POSTAL_ADDRESS variable first: commercial email must carry a valid postal address (CAN-SPAM).");
-        await setSetting(env, "outreach_enabled", b.outreach_enabled ? "1" : "0");
-      }
-      return json({ ok: true });
     }
   }
   let mm = sub.match(/^accounts\/(acc_[a-z0-9]{8,24})$/);
@@ -109,14 +93,6 @@ export async function adminRoute(req: Request, env: Env, path: string): Promise<
     const plans = await refreshPlan(env, mm[1]);
     invalidateSites();
     return json({ ok: true, plans });
-  }
-  mm = sub.match(/^prospects\/([a-z0-9.-]{3,253})$/);
-  if (mm && m === "POST") {
-    const b = await readObject(req, 1024);
-    const st = str(b.status, 20);
-    if (!["new", "skip", "replied", "unsub"].includes(st)) throw new HttpError(400, "status must be new, skip, replied or unsub");
-    await run(env, "UPDATE prospects SET status = ? WHERE domain = ?", st, mm[1]);
-    return json({ ok: true });
   }
   mm = sub.match(/^press\/rails\/([a-z0-9_]{1,40})$/);
   if (mm && m === "POST") {

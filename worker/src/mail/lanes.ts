@@ -12,11 +12,11 @@ import { safeJson } from "../lib/util";
  *  Google allows ~500 recipients per rolling 24 h, so a gmail lane's `hourly` is clamped to 18 (18 x 24 = 432):
  *  no rolling day can pass the limit, whatever the daily numbers say.
  *
- *  `cold` = first touches + follow-ups per UTC day (0 = this lane never sends cold mail),
- *  `transactional` = verification/reset/notice emails per day, `hourly` = ceiling for everything. */
+ *  `transactional` = verification/reset/notice emails per day, `hourly` = ceiling for everything.
+ *  (The cold-outreach engine was removed 2026-12-29; lanes now carry transactional mail only.) */
 export interface Lane {
   id: string; provider: string; host: string; imapHost: string; smtpPort: number; imapPort: number; user: string; pass: string; fromName: string;
-  cold: number; transactional: number; hourly: number; spamFolder: string;
+  transactional: number; hourly: number; spamFolder: string;
 }
 
 /** Provider presets. A lane names a provider (default gmail) instead of hosts; explicit fields still win. */
@@ -45,7 +45,7 @@ export function lanes(env: Env): Lane[] {
     out.push({
       id, provider, host, imapHost: String(m.imapHost || preset?.imapHost || host), smtpPort: num(m.smtpPort, 465, 65535), imapPort: num(m.imapPort, 993, 65535), user, pass,
       fromName: String(m.fromName || env.BRAND || "AttestOS").slice(0, 60),
-      cold: num(m.cold, 0, 200), transactional: num(m.transactional, 10, 200), hourly,
+      transactional: num(m.transactional, 10, 200), hourly,
       spamFolder: String(m.spamFolder || preset?.spamFolder || "INBOX/spam"),
     });
   }
@@ -58,14 +58,12 @@ export async function laneState(env: Env, id: string): Promise<LaneState> {
 export const saveLaneState = (env: Env, id: string, s: LaneState) => setSetting(env, `lane:${id}`, JSON.stringify(s));
 export const laneUsable = (s: LaneState, now = Date.now()) => s.status === "ok" && !(s.cooldownUntil && Date.parse(s.cooldownUntil) > now);
 
-export const COLD_KINDS = ["first", "follow", "nudge"];
 
-/** Delivery attempts for a lane (sent, or refused by the server): today (cold / transactional) and the last rolling hour (everything). */
+/** Delivery attempts for a lane (sent, or refused by the server): today and the last rolling hour. */
 export async function laneCounts(env: Env, id: string) {
-  const r = await first<{ cold: number; tx: number; hour: number }>(env,
-    `SELECT COALESCE(SUM(CASE WHEN kind IN ('first','follow','nudge') AND sent_at >= date('now') THEN 1 ELSE 0 END), 0) AS cold,
-            COALESCE(SUM(CASE WHEN kind NOT IN ('first','follow','nudge') AND sent_at >= date('now') THEN 1 ELSE 0 END), 0) AS tx,
+  const r = await first<{ tx: number; hour: number }>(env,
+    `SELECT COALESCE(SUM(CASE WHEN sent_at >= date('now') THEN 1 ELSE 0 END), 0) AS tx,
             COALESCE(SUM(CASE WHEN sent_at >= datetime('now','-1 hour') THEN 1 ELSE 0 END), 0) AS hour
        FROM outbox WHERE lane = ? AND status IN ('sent','failed') AND sent_at >= datetime('now','-1 day')`, id);
-  return { cold: r?.cold ?? 0, tx: r?.tx ?? 0, hour: r?.hour ?? 0 };
+  return { tx: r?.tx ?? 0, hour: r?.hour ?? 0 };
 }

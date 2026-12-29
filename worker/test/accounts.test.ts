@@ -147,13 +147,13 @@ describe("owner console", () => {
     const cookie = cookieOf(ok);
     const ov = await (await call(env, "/admin/api/overview", { cookie })).json();
     expect(ov.accounts).toBe(1);
-    expect(ov.outreach.ready).toBe(false);
+    expect(ov.outreach).toBeUndefined(); // outreach engine removed 2026-12-29
     const id = q("SELECT id FROM accounts")[0].id;
     const r = await post(env, `/admin/api/accounts/${id}`, { comp_plan: "enterprise" }, { cookie });
     expect((await r.json()).plans).toEqual(["enterprise"]);
     // A customer session cookie is not an owner session.
     const cust = cookieOf(await post(env, "/api/v1/account/login", { email: "c@shop.example", password: PW }));
     expect((await call(env, "/admin/api/overview", { cookie: cust.replace("ao_sess", "ao_owner") })).status).toBe(401);
-    expect((await post(env, "/admin/api/settings", { outreach_enabled: true }, { cookie })).status).toBe(400); // no postal address
+    expect((await post(env, "/admin/api/settings", { outreach_enabled: true }, { cookie })).status).toBe(404); // settings route removed with the outreach engine
   });
 });
