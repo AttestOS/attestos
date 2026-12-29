@@ -11,6 +11,7 @@ import { parsePlans } from "./plans";
 import { invalidateSites } from "./sites";
 import { safeJson, thisMonth } from "./lib/util";
 import { pressOverview, setMeshOverride, setPressControl, setPressKey } from "./press/hooks";
+import { poolCount, provisionAccountShells } from "./tenants";
 
 /** Owner console API (/admin/api/*). Password only (OWNER_PASSWORD_HASH), HMAC-signed cookie on Path=/admin. */
 export async function adminRoute(req: Request, env: Env, path: string): Promise<Response | null> {
@@ -43,7 +44,8 @@ export async function adminRoute(req: Request, env: Env, path: string): Promise<
       const laneInfo = [];
       for (const l of lanes(env)) laneInfo.push({ id: l.id, user: l.user, caps: { transactional: l.transactional, hourly: l.hourly }, state: await laneState(env, l.id), sent: await laneCounts(env, l.id) });
       return json({
-        accounts: await n("SELECT COUNT(*) AS n FROM accounts"),
+        accounts: await n("SELECT COUNT(*) AS n FROM accounts WHERE COALESCE(pool_state, '') <> 'unclaimed'"),
+        pool_shells: await poolCount(env),
         paying: await n("SELECT COUNT(*) AS n FROM accounts WHERE plan != 'free'"),
         sites: await n("SELECT COUNT(*) AS n FROM sites"),
         verifs_today: await n("SELECT COALESCE(SUM(ok),0) AS n FROM stats WHERE day = date('now')"),
@@ -63,7 +65,15 @@ export async function adminRoute(req: Request, env: Env, path: string): Promise<
     case "GET accounts": {
       const s = `%${str(q.get("q"), 100).toLowerCase()}%`;
       return json({ accounts: await all(env, `SELECT a.id, a.email, a.plan, a.comp_plan, a.verified, a.status, a.created_at, a.last_login,
-        (SELECT COUNT(*) FROM sites s WHERE s.account_id = a.id) AS sites FROM accounts a WHERE a.email LIKE ? ORDER BY a.created_at DESC LIMIT 200`, s) });
+        (SELECT COUNT(*) FROM sites s WHERE s.account_id = a.id) AS sites FROM accounts a WHERE a.email LIKE ? AND COALESCE(a.pool_state, '') <> 'unclaimed' ORDER BY a.created_at DESC LIMIT 200`, s) });
+    }
+    case "GET tenant-pool/counts": return json({ pool: await poolCount(env) });
+    case "POST tenant-pool/provision": {
+      const b = await readObject(req, 2048);
+      const raw = Number.parseInt(String(b.count ?? ""), 10);
+      const count = Number.isFinite(raw) ? Math.min(100, Math.max(1, raw)) : 25;
+      const res = await provisionAccountShells(env, { count });
+      return json({ ok: true, tier: res.tier, made: res.made.length, pool: res.pool });
     }
     case "GET leads": return json({ leads: await all(env, "SELECT email, domain, scan_id, source, created_at FROM leads ORDER BY id DESC LIMIT 300") });
     case "GET outbox": return json({ outbox: await all(env, "SELECT id, to_email, subject, kind, status, attempts, lane, error, created_at, sent_at FROM outbox ORDER BY id DESC LIMIT 200") });
@@ -88,7 +98,7 @@ export async function adminRoute(req: Request, env: Env, path: string): Promise<
     if (b.status !== undefined) { if (!["active", "disabled"].includes(String(b.status))) throw new HttpError(400, "status must be active or disabled"); sets.push("status = ?"); binds.push(b.status); }
     if (b.verified === true) sets.push("verified = 1");
     if (!sets.length) throw new HttpError(400, "Nothing to change");
-    const r = await run(env, `UPDATE accounts SET ${sets.join(", ")} WHERE id = ?`, ...binds, mm[1]);
+    const r = await run(env, `UPDATE accounts SET ${sets.join(", ")} WHERE id = ? AND COALESCE(pool_state, '') <> 'unclaimed'`, ...binds, mm[1]);
     if (!Number(r.meta?.changes ?? 0)) throw new HttpError(404, "No such account");
     const plans = await refreshPlan(env, mm[1]);
     invalidateSites();

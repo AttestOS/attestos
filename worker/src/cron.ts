@@ -4,6 +4,7 @@ import { getSetting, logError, run } from "./lib/db";
 import { processOutbox } from "./mail/outbox";
 import { refreshCrawlerRanges } from "./agents";
 import { refreshIssuerKeys } from "./pat";
+import { reapAccountShells } from "./tenants";
 
 /** Two cron triggers (the free plan allows 5 per account; TightBucket uses 2):
  *   every 10 minutes  → send queued transactional mail (verify / reset / notice)
@@ -32,6 +33,9 @@ async function daily(env: Env) {
   await run(env, "DELETE FROM events WHERE received_at < datetime('now','-180 days')");
   await run(env, "DELETE FROM quota_daily WHERE day < date('now','-60 days')");
   await run(env, `DELETE FROM press_img WHERE created_at < datetime('now','-${IMG_KEEP_DAYS} days')`);
+  // Tenant pool: stale unclaimed shells reap on the retention clock (guarded
+  // by sites/passkeys; claimed accounts are never touched).
+  await reapAccountShells(env, { maxAgeDays: 30 });
   await refreshCrawlerRanges(env);
   await refreshIssuerKeys(env);
 }

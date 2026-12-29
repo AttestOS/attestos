@@ -9,6 +9,7 @@ import { burnPasswordCheck, cookie, hashPassword, passwordProblem, readLink, rea
 import { enqueue, mailArmed, processOutbox } from "./mail/outbox";
 import { PAID, parsePlans, type PlanId } from "./plans";
 import { invalidateSites } from "./sites";
+import { claimAccountShell, isPoolShell } from "./tenants";
 
 export interface Account { id: string; email: string; plan: string; comp_plan: string | null; sess_ver: number; verified: number; status: string; created_at: string; last_login: string | null }
 const COLS = "id, email, plan, comp_plan, sess_ver, verified, status, created_at, last_login";
@@ -107,9 +108,19 @@ async function signup(req: Request, env: Env, ctx: ExecutionContext): Promise<Re
   const claim = typeof b.claim === "string" ? await readLink<{ e: string }>(env, "reset", b.claim) : null;
   const verified = claim?.e === email ? 1 : 0;
   await bumpUsage(env, hourKey, "day");
-  const id = `acc_${randomId(16)}`;
-  const ins = await run(env, "INSERT OR IGNORE INTO accounts (id, email, pw_hash, verified) VALUES (?, ?, ?, ?)", id, email, await hashPassword(password), verified);
-  if (!Number(ins.meta?.changes ?? 0)) throw new HttpError(409, "That email already has an account. Log in, or reset the password.");
+  const pwHash = await hashPassword(password);
+  // Tenant pool: bind a pre-provisioned shell when one is waiting. The shell
+  // keeps its id, so the leads/refreshPlan/verify-mail tail below runs
+  // unchanged; any pool miss or pool error falls through to today's INSERT
+  // path verbatim (including its 409 on a duplicate email).
+  const claimed = await claimAccountShell(env, { email, pwHash, verified }).catch(() => null);
+  let id = `acc_${randomId(16)}`;
+  if (claimed?.ok) {
+    id = claimed.account.id;
+  } else {
+    const ins = await run(env, "INSERT OR IGNORE INTO accounts (id, email, pw_hash, verified) VALUES (?, ?, ?, ?)", id, email, pwHash, verified);
+    if (!Number(ins.meta?.changes ?? 0)) throw new HttpError(409, "That email already has an account. Log in, or reset the password.");
+  }
   await run(env, "INSERT OR IGNORE INTO leads (email, source) VALUES (?, 'signup')", email);
   if (verified) await refreshPlan(env, id);
   else if (mailArmed(env)) await sendLink(env, ctx, email, "verify", await verifyUrl(env, { id, email }));
@@ -138,8 +149,8 @@ async function resetRequest(req: Request, env: Env, ctx: ExecutionContext): Prom
   if (!mailArmed(env)) throw new HttpError(503, "Email sending isn't switched on yet, so passwords can't be reset by email. Contact the owner.");
   // Same answer whether or not the account exists (no account enumeration).
   if (isEmail(email) && (await bumpUsage(env, `reset:${email}`, "day")) <= 3) {
-    const a = await first<Account>(env, `SELECT ${COLS} FROM accounts WHERE email = ?`, email);
-    if (a) {
+    const a = await first<Account & { pool_state?: string }>(env, `SELECT ${COLS}, pool_state FROM accounts WHERE email = ?`, email);
+    if (a && !isPoolShell(a)) {
       const t = await signLink(env, "reset", { a: a.id, v: a.sess_ver, e: a.email }, 3600);
       await sendLink(env, ctx, email, "reset", `${env.SITE_URL}/app/#reset=${encodeURIComponent(t)}`);
     }
@@ -156,7 +167,7 @@ async function resetConfirm(req: Request, env: Env): Promise<Response> {
   const bad = passwordProblem(password);
   if (bad) throw new HttpError(400, bad);
   const ver = Number(t.v) + 1;
-  const r = await run(env, "UPDATE accounts SET pw_hash = ?, sess_ver = ?, verified = 1 WHERE id = ? AND sess_ver = ? AND email = ?", await hashPassword(password), ver, t.a, t.v, t.e);
+  const r = await run(env, "UPDATE accounts SET pw_hash = ?, sess_ver = ?, verified = 1 WHERE id = ? AND sess_ver = ? AND email = ? AND COALESCE(pool_state, '') <> 'unclaimed'", await hashPassword(password), ver, t.a, t.v, t.e);
   if (!Number(r.meta?.changes ?? 0)) throw new HttpError(400, "This reset link was already used. Ask for a new one.");
   await refreshPlan(env, t.a);
   return json({ ok: true }, 200, await sessionHeaders(env, { id: t.a, sess_ver: ver }));
@@ -165,7 +176,7 @@ async function resetConfirm(req: Request, env: Env): Promise<Response> {
 async function verifyEmail(req: Request, env: Env): Promise<Response> {
   const t = await readLink<{ a: string; e: string }>(env, "verify", new URL(req.url).searchParams.get("t"));
   if (!t) return redirect("/app/?notice=link-expired");
-  const r = await run(env, "UPDATE accounts SET verified = 1 WHERE id = ? AND email = ? AND verified = 0", t.a, t.e);
+  const r = await run(env, "UPDATE accounts SET verified = 1 WHERE id = ? AND email = ? AND verified = 0 AND COALESCE(pool_state, '') <> 'unclaimed'", t.a, t.e);
   if (Number(r.meta?.changes ?? 0)) await refreshPlan(env, t.a);
   return redirect("/app/?notice=verified");
 }
