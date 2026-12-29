@@ -1,5 +1,5 @@
 import type { Env } from "./env";
-import { all, first, getSetting, run, setSetting } from "./lib/db";
+import { all, first, run } from "./lib/db";
 import { HttpError, clientIp, json, readObject, str } from "./lib/http";
 import { assertSameOrigin, limited } from "./lib/security";
 import { bumpUsage, getUsage } from "./lib/usage";
