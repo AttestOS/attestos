@@ -1928,13 +1928,12 @@ def _whop_keys() -> list[str]:
     """Account key first: it posts AS the company admin (runtime truth 2026-09-27: the asset-bot
     v2 app key, installed on AttestOS, can create/attach experiences but its bot user gets
     'cannot post on this feed'). The app key follows for discovery, create and attach."""
-    # 2026-12-05: company key only - it is the only key that can write (measured on all seven
-    # companies: company key 200 on /products and /forum_posts, app key 403 / missing scope).
+    # Both keys, company first. Writers only ever use guard-verified keys, so a stale
+    # account key cannot shadow a valid app key, and the app key covers scopes
+    # (e.g. file upload) the account key lacks.
     company = os.environ.get("WHOP_API_KEY", "").strip()
-    if company:
-        return [company]
     app = os.environ.get("WHOP_APP_KEY", "").strip()
-    return [app] if app else []
+    return list(dict.fromkeys(k for k in (company, app) if k))
 
 
 def _whop_api(path: str, method: str = "GET", body: dict | None = None,
@@ -2082,15 +2081,8 @@ def _whop_forum_post(exp: str, text: str, title: str, key: str | None = None, im
         got = re.sub(r"!\[[^\]]*\]\([^)]*\)\s*", "", r2.get("content") or "").strip()   # image mirrored into content
         if st2 == 200 and " ".join(got.split()) == want:
             return True
-    # 2026-12-05 (estate-wide): Whop reformats some bodies - it moves the image card to the front
-    # and normalises markdown. That used to read as "the post never landed", which turned every
-    # Whop rail red on a day it had posted fine. A readable post whose opening is ours is our post;
-    # a body that is nothing like ours still fails, and either way the difference is on the record.
-    if st2 == 200 and got and (
-            want[:60].casefold() in got.casefold()
-            or difflib.SequenceMatcher(None, got[:300].casefold(), want[:300].casefold()).ratio() >= 0.8):
-        log("whop_readback_reformatted", id=pid, kept=len(got), want=len(want))
-        return True
+    # Strict read-back (owner standard): only an exact normalised match counts as landed.
+    # Prefix/ratio similarity is not evidence - a same-prefix different body is a different post.
     log("whop_readback_doubt", id=pid, status=st2)
     return False
 
