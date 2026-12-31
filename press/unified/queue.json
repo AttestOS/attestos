@@ -1,0 +1,124 @@
+{
+ "items": [
+  {
+   "id": "pin-card-testing-pattern",
+   "channel": "pinterest",
+   "text": "Stolen card lists get checked on small stores first, one cheap order at a time. The pattern: many low-value attempts, many declines, new accounts or guest checkouts Why the decline fees and chargeback risk land on the store Where a check before the payment call adds cost to every attempt",
+   "pin_title": "Stolen card lists get checked on small stores first, one cheap order at a time. The pattern: many lo",
+   "board": "6aef6e897f33e75b2a0589a9",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "image_url": "https://cdn.jsdelivr.net/gh/AttestOS/attestos@main/press/unified/cards/attestos-d8e23904b4cb.png",
+   "due": "2027-01-01T20:35:40Z"
+  },
+  {
+   "id": "pin-login-stuffing",
+   "channel": "pinterest",
+   "text": "Credential stuffing replays username and password pairs leaked elsewhere. How to spot it: bursts of failed logins across many accounts from many addresses Rate limits per account and per address, not only per address Passkeys remove the reusable password entirely",
+   "pin_title": "Credential stuffing replays username and password pairs leaked elsewhere. How to spot it: bursts of ",
+   "board": "6aef6e897f33e75b2a0589a9",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "image_url": "https://cdn.jsdelivr.net/gh/AttestOS/attestos@main/press/unified/cards/attestos-fb588ed323ae.png",
+   "due": "2027-01-02T20:35:40Z"
+  },
+  {
+   "id": "pin-checkout-puzzle-cost",
+   "channel": "pinterest",
+   "text": "The person most likely to pay is the one asked to click every traffic light. Who actually sees the puzzle: real buyers on phones What bots do instead: solving services and replayed tokens Moving the check out of sight and onto the server",
+   "pin_title": "The person most likely to pay is the one asked to click every traffic light. Who actually sees the p",
+   "board": "6aef6e897f33e75b2a0589a9",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "image_url": "https://cdn.jsdelivr.net/gh/AttestOS/attestos@main/press/unified/cards/attestos-d6093231c7ca.png",
+   "due": "2027-01-03T20:35:40Z"
+  },
+  {
+   "id": "pin-verify-on-server",
+   "channel": "pinterest",
+   "text": "The token in the form only matters if your backend checks it. The common mistake: front-end widget, no server call What siteverify checks: secret, token, age, single use Reject the request when the call fails, not only when it says no",
+   "pin_title": "The token in the form only matters if your backend checks it. The common mistake: front-end widget, ",
+   "board": "6aef6e897f33e75b2a0589a9",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "image_url": "https://cdn.jsdelivr.net/gh/AttestOS/attestos@main/press/unified/cards/attestos-abf567cfd2b0.png",
+   "due": "2027-01-04T20:35:40Z"
+  },
+  {
+   "id": "pin-token-single-use",
+   "channel": "pinterest",
+   "text": "If a solved token can be replayed, one solve buys unlimited submissions. What replay looks like in the logs Single use and a short expiry are the two properties to check How to test your own form with one token twice",
+   "pin_title": "If a solved token can be replayed, one solve buys unlimited submissions. What replay looks like in t",
+   "board": "6aef6e897f33e75b2a0589a9",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "image_url": "https://cdn.jsdelivr.net/gh/AttestOS/attestos@main/press/unified/cards/attestos-38b6d0231e9e.png",
+   "due": "2027-01-05T20:35:40Z"
+  },
+  {
+   "id": "pin-fake-account-signals",
+   "channel": "pinterest",
+   "text": "Mass-created accounts share timing, address patterns and empty profiles. Sign-up bursts at odd hours Disposable email domains and plus-address runs Checking the account before it reaches a discount code",
+   "pin_title": "Mass-created accounts share timing, address patterns and empty profiles. Sign-up bursts at odd hours",
+   "board": "6aef6e897f33e75b2a0589a9",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "image_url": "https://cdn.jsdelivr.net/gh/AttestOS/attestos@main/press/unified/cards/attestos-786eae427141.png",
+   "due": "2027-01-06T20:35:40Z"
+  },
+  {
+   "id": "pin-headless-browsers",
+   "channel": "pinterest",
+   "text": "Automation frameworks leave traces a page can read without bothering a human. webdriver flags and headless user agents Software graphics renderers and missing plugins Signals are evidence for a score, never a verdict on their own",
+   "pin_title": "Automation frameworks leave traces a page can read without bothering a human. webdriver flags and he",
+   "board": "6aef6e897f33e75b2a0589a9",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "image_url": "https://cdn.jsdelivr.net/gh/AttestOS/attestos@main/press/unified/cards/attestos-0ea4df79f39d.png",
+   "due": "2027-01-07T20:35:40Z"
+  },
+  {
+   "id": "pin-gift-card-abuse",
+   "channel": "pinterest",
+   "text": "A balance-check form is an oracle for anyone holding a list of guessed card numbers. Why balance pages get hammered Per-session limits and a proof-of-work cost per check Alerting on spikes instead of reading logs weekly",
+   "pin_title": "A balance-check form is an oracle for anyone holding a list of guessed card numbers. Why balance pag",
+   "board": "6aef6e897f33e75b2a0589a9",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "image_url": "https://cdn.jsdelivr.net/gh/AttestOS/attestos@main/press/unified/cards/attestos-218d5c756cb0.png",
+   "due": "2027-01-08T20:35:40Z"
+  },
+  {
+   "id": "pin-store-abuse-map",
+   "channel": "pinterest",
+   "text": "A walk through every form on a store and the abuse that targets each one, with the cheapest defence for each. Account creation: fake accounts and promo farming Login: credential stuffing Checkout and payment: card testing Gift cards, coupons, contact and review forms: guessing and spam Putting one invisible check and one server call in front of all of them",
+   "pin_title": "A walk through every form on a store and the abuse that targets each one, with the cheapest defence ",
+   "board": "6aef6e897f33e75b2a0589a9",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "image_url": "https://cdn.jsdelivr.net/gh/AttestOS/attestos@main/press/unified/cards/attestos-a221956312e2.png",
+   "due": "2027-01-09T20:35:40Z"
+  },
+  {
+   "id": "pin-replace-captcha-checklist",
+   "channel": "pinterest",
+   "text": "A checklist for swapping an image puzzle for an invisible check while keeping the server side strict. Inventory every form that sends a token Keep the server call and its failure handling Test single use and expiry Watch failure rates for a week Remove the old script last",
+   "pin_title": "A checklist for swapping an image puzzle for an invisible check while keeping the server side strict",
+   "board": "6aef6e897f33e75b2a0589a9",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "image_url": "https://cdn.jsdelivr.net/gh/AttestOS/attestos@main/press/unified/cards/attestos-4caf08b5e28c.png",
+   "due": "2027-01-10T20:35:40Z"
+  },
+  {
+   "id": "pin-promo-store-scan",
+   "channel": "pinterest",
+   "text": "Point store owners at the free scanner: which CAPTCHA each page shows and which forms are exposed. Paste a URL, no signup See what a shopper sees on the login and checkout pages Link once, plainly",
+   "pin_title": "Point store owners at the free scanner: which CAPTCHA each page shows and which forms are exposed. P",
+   "board": "6aef6e897f33e75b2a0589a9",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "image_url": "https://cdn.jsdelivr.net/gh/AttestOS/attestos@main/press/unified/cards/attestos-0e2963882361.png",
+   "due": "2027-01-11T20:35:40Z"
+  },
+  {
+   "id": "pin-promo-store-free-plan",
+   "channel": "pinterest",
+   "text": "The free plan: verifications a month on 1 site, no puzzle for shoppers. Proof of work runs in the background One server call, the same shape as reCAPTCHA's Free plan, upgrade only if you need signals",
+   "pin_title": "The free plan: verifications a month on 1 site, no puzzle for shoppers. Proof of work runs in the ba",
+   "board": "6aef6e897f33e75b2a0589a9",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "image_url": "https://cdn.jsdelivr.net/gh/AttestOS/attestos@main/press/unified/cards/attestos-2fe43d44b600.png",
+   "due": "2027-01-12T20:35:40Z"
+  }
+ ]
+}

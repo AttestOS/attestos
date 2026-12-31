@@ -30,3 +30,15 @@
 {"ts": "2026-12-31T16:53:56Z", "event": "result", "mode": "press", "rail": "mastodon", "item": "card-testing-pattern", "hash": "bbe0e68f1ec5b1eb6f63a8f5", "status": "published", "ref": {"id": "117881964808642456", "url": "https://mastodon.social/@attestos/117881964808642456"}, "detail": "ok"}
 {"ts": "2026-12-31T16:53:56Z", "event": "intent", "mode": "press", "rail": "nostr", "item": "card-testing-pattern", "hash": "ff04e48faa6e65fae39c24c3"}
 {"ts": "2026-12-31T16:53:57Z", "event": "result", "mode": "press", "rail": "nostr", "item": "card-testing-pattern", "hash": "ff04e48faa6e65fae39c24c3", "status": "published", "ref": {"id": "3cb2551519c3545cf23c2de2a1cc0eee709d1f0e14020faaf0403f55e7bd21b5", "url": "3cb2551519c3545cf23c2de2a1cc0eee709d1f0e14020faaf0403f55e7bd21b5"}, "detail": "relay wss://relay.primal.net"}
+{"ts": "2026-12-31T20:35:40Z", "event": "skip", "mode": "queue", "rail": "buffer", "item": "pin-card-testing-pattern", "reason": "card awaiting commit"}
+{"ts": "2026-12-31T20:35:40Z", "event": "skip", "mode": "queue", "rail": "buffer", "item": "pin-login-stuffing", "reason": "card awaiting commit"}
+{"ts": "2026-12-31T20:35:40Z", "event": "skip", "mode": "queue", "rail": "buffer", "item": "pin-checkout-puzzle-cost", "reason": "card awaiting commit"}
+{"ts": "2026-12-31T20:35:40Z", "event": "skip", "mode": "queue", "rail": "buffer", "item": "pin-verify-on-server", "reason": "card awaiting commit"}
+{"ts": "2026-12-31T20:35:40Z", "event": "skip", "mode": "queue", "rail": "buffer", "item": "pin-token-single-use", "reason": "card awaiting commit"}
+{"ts": "2026-12-31T20:35:40Z", "event": "skip", "mode": "queue", "rail": "buffer", "item": "pin-fake-account-signals", "reason": "card awaiting commit"}
+{"ts": "2026-12-31T20:35:40Z", "event": "skip", "mode": "queue", "rail": "buffer", "item": "pin-headless-browsers", "reason": "card awaiting commit"}
+{"ts": "2026-12-31T20:35:40Z", "event": "skip", "mode": "queue", "rail": "buffer", "item": "pin-gift-card-abuse", "reason": "card awaiting commit"}
+{"ts": "2026-12-31T20:35:40Z", "event": "skip", "mode": "queue", "rail": "buffer", "item": "pin-store-abuse-map", "reason": "card awaiting commit"}
+{"ts": "2026-12-31T20:35:40Z", "event": "skip", "mode": "queue", "rail": "buffer", "item": "pin-replace-captcha-checklist", "reason": "card awaiting commit"}
+{"ts": "2026-12-31T20:35:40Z", "event": "skip", "mode": "queue", "rail": "buffer", "item": "pin-promo-store-scan", "reason": "card awaiting commit"}
+{"ts": "2026-12-31T20:35:40Z", "event": "skip", "mode": "queue", "rail": "buffer", "item": "pin-promo-store-free-plan", "reason": "card awaiting commit"}
