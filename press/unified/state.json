@@ -24,7 +24,12 @@
   "mastodon:comment:117863759850403301": "2026-12-31T21:44:19Z",
   "github:comment:https://github.com/AttestOS/attestos/pull/3": "2026-12-31T21:44:40Z",
   "github:comment:https://github.com/AttestOS/attestos/pull/2": "2026-12-31T21:44:40Z",
-  "whop:whoppost:20261231": "2026-12-31T21:44:41Z"
+  "whop:whoppost:20261231": "2026-12-31T21:44:41Z",
+  "nostr:reply:73cc31bda2b787f9626fc3ebcaf04f2aaaf26c2b3951563df1b6383d4ab50c7a": "2026-12-31T22:02:49Z",
+  "nostr:reply:78b873b6c8e7b73113655acf7750d70929ccb6e48d13211f84fdafa3ac16d0ac": "2026-12-31T22:02:50Z",
+  "nostr:reply:7fc08b3711f44b21f37591a389c7d5e88ec2a322d38610551312687d1227dede": "2026-12-31T22:02:51Z",
+  "nostr:reply:cafdb45e2efbbd0cd99abc6d5caa377cfb028433ea24b8455b3742cf31be22cf": "2026-12-31T22:02:52Z",
+  "nostr:reply:c6fd2d4acbec894699344520d736ec55588f300d7ca52b0c4034149097a632de": "2026-12-31T22:02:53Z"
  },
  "interact_attempts": {},
  "whop_own_posts": [
