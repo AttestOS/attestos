@@ -1,0 +1,431 @@
+{
+ "posts": {
+  "card-testing-pattern": {
+   "id": "card-testing-pattern",
+   "text": "Stolen card lists get checked on small stores first, one cheap order at a time. The pattern: many low-value attempts, many declines, new accounts or guest checkouts Why the decline fees and chargeback risk land on the store Where a check before the payment call adds cost to every attempt",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "login-stuffing": {
+   "id": "login-stuffing",
+   "text": "Credential stuffing replays username and password pairs leaked elsewhere. How to spot it: bursts of failed logins across many accounts from many addresses Rate limits per account and per address, not only per address Passkeys remove the reusable password entirely",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "checkout-puzzle-cost": {
+   "id": "checkout-puzzle-cost",
+   "text": "The person most likely to pay is the one asked to click every traffic light. Who actually sees the puzzle: real buyers on phones What bots do instead: solving services and replayed tokens Moving the check out of sight and onto the server",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "verify-on-server": {
+   "id": "verify-on-server",
+   "text": "The token in the form only matters if your backend checks it. The common mistake: front-end widget, no server call What siteverify checks: secret, token, age, single use Reject the request when the call fails, not only when it says no",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "token-single-use": {
+   "id": "token-single-use",
+   "text": "If a solved token can be replayed, one solve buys unlimited submissions. What replay looks like in the logs Single use and a short expiry are the two properties to check How to test your own form with one token twice",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "fake-account-signals": {
+   "id": "fake-account-signals",
+   "text": "Mass-created accounts share timing, address patterns and empty profiles. Sign-up bursts at odd hours Disposable email domains and plus-address runs Checking the account before it reaches a discount code",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "headless-browsers": {
+   "id": "headless-browsers",
+   "text": "Automation frameworks leave traces a page can read without bothering a human. webdriver flags and headless user agents Software graphics renderers and missing plugins Signals are evidence for a score, never a verdict on their own",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "gift-card-abuse": {
+   "id": "gift-card-abuse",
+   "text": "A balance-check form is an oracle for anyone holding a list of guessed card numbers. Why balance pages get hammered Per-session limits and a proof-of-work cost per check Alerting on spikes instead of reading logs weekly",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "store-abuse-map": {
+   "id": "store-abuse-map",
+   "text": "A walk through every form on a store and the abuse that targets each one, with the cheapest defence for each. Account creation: fake accounts and promo farming Login: credential stuffing Checkout and payment: card testing Gift cards, coupons, contact and review forms: guessing and spam Putting one invisible check and one server call in front of all of them",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "replace-captcha-checklist": {
+   "id": "replace-captcha-checklist",
+   "text": "A checklist for swapping an image puzzle for an invisible check while keeping the server side strict. Inventory every form that sends a token Keep the server call and its failure handling Test single use and expiry Watch failure rates for a week Remove the old script last",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "promo-store-scan": {
+   "id": "promo-store-scan",
+   "text": "Point store owners at the free scanner: which CAPTCHA each page shows and which forms are exposed. Paste a URL, no signup See what a shopper sees on the login and checkout pages Link once, plainly",
+   "kind": "promo",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "promo-store-free-plan": {
+   "id": "promo-store-free-plan",
+   "text": "The free plan: verifications a month on 1 site, no puzzle for shoppers. Proof of work runs in the background One server call, the same shape as reCAPTCHA's Free plan, upgrade only if you need signals",
+   "kind": "promo",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "promo-plans-store": {
+   "id": "promo-plans-store",
+   "text": "Plain summary of the plans for a store owner. Free : verifications IntegrityRuntime Pro : risk score and surge alerts Checkout on Whop",
+   "kind": "promo",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "trial-abuse": {
+   "id": "trial-abuse",
+   "text": "Repeat trials come through the same form honest users fill in. What repeat trial signups look like Why email verification alone does not stop it Adding a cost per signup that humans never notice",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "signup-friction": {
+   "id": "signup-friction",
+   "text": "A puzzle on the signup form is paid for by the people you most want. The visitor who just decided to try you meets a test Accessibility: puzzles fail screen reader users first Invisible checks keep the cost on automation",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "api-key-farming": {
+   "id": "api-key-farming",
+   "text": "If signing up hands out a usable key, scripts will sign up a lot. Spot it: many accounts, one usage pattern Gate the key behind a verified action Meter by account and by key",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "pow-explained": {
+   "id": "pow-explained",
+   "text": "The browser solves a small hashing puzzle before submitting; one solve is cheap, a million are not. Difficulty in bits: each extra bit doubles the work Why it is invisible to a human What it does not do: it slows attackers, it does not identify them",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "risk-score-use": {
+   "id": "risk-score-use",
+   "text": "A score is most useful as a fork: let through, ask for more, or review. Low score: proceed Middle: ask for email confirmation or a passkey High: hold for review instead of a silent block",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "passkeys-for-saas": {
+   "id": "passkeys-for-saas",
+   "text": "With a passkey there is no shared secret to leak or stuff. What a passkey is in one sentence Offer it at signup and after login Keep a recovery path that is not weaker than the passkey",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "adaptive-difficulty": {
+   "id": "adaptive-difficulty",
+   "text": "Fixed difficulty is either annoying all the time or too weak during an attack. Measure normal solves per minute Add work when the rate jumps Drop back automatically when it calms down",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "siteverify-errors": {
+   "id": "siteverify-errors",
+   "text": "A verify call that fails quietly is the most common hole in a bot check. missing-input-secret and invalid-input-response mean a broken integration timeout-or-duplicate means a replayed or stale token Log the codes and alert on a spike",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "signup-defence-stack": {
+   "id": "signup-defence-stack",
+   "text": "Cheap layers in order: an invisible check, a server verify, rate limits, email confirmation, then passkeys. Layer 1: proof of work on the form Layer 2: server-side verify with strict failure handling Layer 3: limits per address and account Layer 4: confirmation and passkeys What to log so you can tell which layer stopped what",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "migrating-from-recaptcha": {
+   "id": "migrating-from-recaptcha",
+   "text": "The siteverify call has the same shape, so the migration is mostly a script tag and a URL. Swap the script and the site key Point the server call at the new endpoint Keep the response checks you already have Run both for a day if you are nervous Remove the old keys",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "promo-saas-scan": {
+   "id": "promo-saas-scan",
+   "text": "Point founders at the free scanner: what a visitor sees on the signup page and which forms are exposed. Paste the signup URL Free, no signup Link once",
+   "kind": "promo",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "promo-saas-integrity": {
+   "id": "promo-saas-integrity",
+   "text": "IntegrityRuntime Pro adds named automation signals and a score to the verify call, plus surge alerts. Signals you can read, not a black box Adaptive difficulty during spikes IntegrityRuntime Pro",
+   "kind": "promo",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "promo-saas-docs": {
+   "id": "promo-saas-docs",
+   "text": "Point developers at the docs: the server call mirrors reCAPTCHA's siteverify. A script tag and one URL change Error codes documented Free plan to try it",
+   "kind": "promo",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "promo-plans-saas": {
+   "id": "promo-plans-saas",
+   "text": "Plain summary of the plans for a founder. Free : verifications a month IntegrityRuntime Pro : verifications, sites Hardware Gateway Pro : Private Access Tokens and unlimited passkeys",
+   "kind": "promo",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "robots-ai-user-agents": {
+   "id": "robots-ai-user-agents",
+   "text": "robots.txt can address training crawlers and answer-engine fetchers separately. Training crawlers versus live fetchers acting for a user Allow one, disallow the other, per section Rules are a request: check who honours them",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "verify-crawler-ip": {
+   "id": "verify-crawler-ip",
+   "text": "Anyone can send a crawler's user agent; the published IP ranges are what confirm it. Several crawler operators publish their address ranges Match the address before granting crawler treatment Crawlers without published ranges cannot be verified, say so",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "http-402-crawling": {
+   "id": "http-402-crawling",
+   "text": "Payment Required has been reserved for decades; it fits paid crawling. Return 402 with how to get a key Meter requests per key Keep search crawlers on their normal path",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "training-vs-search": {
+   "id": "training-vs-search",
+   "text": "Search visibility and model training are different decisions with different user agents. List what each crawler is for Decide per category, not per company Review the list when new crawlers appear",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "robots-mistakes": {
+   "id": "robots-mistakes",
+   "text": "One wrong wildcard can hide the whole site from search. Disallow: / under the wrong user agent Rules placed after a catch-all group Testing the file before deploying it",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "crawl-logs": {
+   "id": "crawl-logs",
+   "text": "Before writing rules, count which crawlers actually visit and what they fetch. Group by user agent and path Check claimed crawlers against their ranges Look for fetchers that ignore robots.txt",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "agent-keys": {
+   "id": "agent-keys",
+   "text": "A key separates agents you have an arrangement with from anonymous scraping. Issue keys per partner Rate and meter per key Revoke without touching robots.txt",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "private-access-tokens": {
+   "id": "private-access-tokens",
+   "text": "An issuer signs a token after checking the device; your site verifies the signature. What the site learns: a valid token, not who sent it Where they work today and where they do not A good first check before showing anything harder",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "ai-crawler-policy": {
+   "id": "ai-crawler-policy",
+   "text": "A practical policy: which crawlers to allow, which to charge, which to block, and how to verify each. Inventory crawlers from your logs Categories: search, answer engines, training, unknown Verification by published IP ranges Paid access with HTTP 402 and keys Reviewing the policy every quarter",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "robots-generator-walkthrough": {
+   "id": "robots-generator-walkthrough",
+   "text": "How to move a robots.txt from one catch-all group to deliberate per-crawler groups without hurting search. Start from the current file Split search crawlers from training crawlers Add answer-engine fetchers deliberately Test with a validator Monitor what changes in the logs",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "promo-robots-check": {
+   "id": "promo-robots-check",
+   "text": "Point publishers at the free AI-crawler rule check and generator. Paste a URL See which AI crawlers your file allows Generate per-crawler rules for free",
+   "kind": "promo",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "promo-agentpass": {
+   "id": "promo-agentpass",
+   "text": "AgentPass Pro: per-category decisions, crawler IP verification, HTTP 402 and metered agent keys. agent checks a month Verified crawlers only get crawler treatment AgentPass Pro",
+   "kind": "promo",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "promo-plans-publisher": {
+   "id": "promo-plans-publisher",
+   "text": "Plain summary of the plans for a publisher. Free : robots.txt generator and the widget AgentPass Pro : crawler decisions and paid keys Enterprise : every module",
+   "kind": "promo",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "contact-form-spam": {
+   "id": "contact-form-spam",
+   "text": "The client notices spam in the inbox long before they notice the form. Where spam comes from: scripts posting directly to the endpoint Why a front-end-only check does nothing A server-side verify on every submission",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "honeypot-limits": {
+   "id": "honeypot-limits",
+   "text": "A hidden field stops scripts that fill everything; targeted scripts skip it. What honeypots are good for Why they fail against form-aware scripts Pair them with a check that costs work",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "client-handover-keys": {
+   "id": "client-handover-keys",
+   "text": "Site keys and secrets belong to the client account, not a freelancer's. Create keys under the client's account Document where the secret lives Rotate on handover",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "accessibility-captcha": {
+   "id": "accessibility-captcha",
+   "text": "Visual puzzles block screen reader users and people with low vision first. Audio fallbacks are hard too Invisible checks need no interaction Worth raising with clients who care about accessibility; legal questions go to their adviser",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "form-endpoint-exposure": {
+   "id": "form-endpoint-exposure",
+   "text": "Hiding the form does nothing if the endpoint accepts any POST. Find your form endpoints Require a fresh token on each Reject missing tokens with a clear error",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "monitor-failure-rates": {
+   "id": "monitor-failure-rates",
+   "text": "A spike in failed verifies is either an attack or a broken integration; both need a look. Baseline the failure rate in week one Alert on a jump Check the error codes before assuming an attack",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "domain-allowlist": {
+   "id": "domain-allowlist",
+   "text": "A site key that works on any domain can be borrowed. Allowlist production and staging hosts Separate keys per environment Remove old domains after a migration",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "wordpress-forms": {
+   "id": "wordpress-forms",
+   "text": "Contact, comment, login and checkout forms often come from different plugins. List each form and the plugin behind it Confirm each one verifies the token on the server Test with the token removed",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "agency-bot-defence-playbook": {
+   "id": "agency-bot-defence-playbook",
+   "text": "A repeatable setup an agency can apply to every site it builds or maintains. Inventory forms at kickoff One account per client, keys per environment Server verify everywhere Monitoring and alert routing Handover notes the client can follow",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "spam-incident-response": {
+   "id": "spam-incident-response",
+   "text": "A calm order of operations for the day a form gets hammered. Confirm it is automated Raise difficulty or close the form briefly Check the server verify is actually enforced Clean up and tell the client what changed Keep the alert that would have caught it earlier",
+   "kind": "value",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "promo-agency-scan": {
+   "id": "promo-agency-scan",
+   "text": "Point agencies at the free scanner: which CAPTCHA the page shows and which forms are exposed. A concrete finding to open the conversation Free, no signup Link once",
+   "kind": "promo",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "promo-agency-enterprise": {
+   "id": "promo-agency-enterprise",
+   "text": "Enterprise: sites, verifications a month, every module. One account for the client portfolio Signals, alerts, Private Access Tokens and AgentPass Enterprise",
+   "kind": "promo",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  },
+  "promo-plans-agency": {
+   "id": "promo-plans-agency",
+   "text": "Plain summary of the plans for an agency owner. Free per site to start IntegrityRuntime Pro : sites Enterprise : sites",
+   "kind": "promo",
+   "link": "https://attestos-edge.proofhand.workers.dev",
+   "card": ""
+  }
+ },
+ "rotation": [
+  "card-testing-pattern",
+  "login-stuffing",
+  "checkout-puzzle-cost",
+  "verify-on-server",
+  "token-single-use",
+  "fake-account-signals",
+  "headless-browsers",
+  "gift-card-abuse",
+  "store-abuse-map",
+  "replace-captcha-checklist",
+  "promo-store-scan",
+  "promo-store-free-plan",
+  "promo-plans-store",
+  "trial-abuse",
+  "signup-friction",
+  "api-key-farming",
+  "pow-explained",
+  "risk-score-use",
+  "passkeys-for-saas",
+  "adaptive-difficulty",
+  "siteverify-errors",
+  "signup-defence-stack",
+  "migrating-from-recaptcha",
+  "promo-saas-scan",
+  "promo-saas-integrity",
+  "promo-saas-docs",
+  "promo-plans-saas",
+  "robots-ai-user-agents",
+  "verify-crawler-ip",
+  "http-402-crawling",
+  "training-vs-search",
+  "robots-mistakes",
+  "crawl-logs",
+  "agent-keys",
+  "private-access-tokens",
+  "ai-crawler-policy",
+  "robots-generator-walkthrough",
+  "promo-robots-check",
+  "promo-agentpass",
+  "promo-plans-publisher",
+  "contact-form-spam",
+  "honeypot-limits",
+  "client-handover-keys",
+  "accessibility-captcha",
+  "form-endpoint-exposure",
+  "monitor-failure-rates",
+  "domain-allowlist",
+  "wordpress-forms",
+  "agency-bot-defence-playbook",
+  "spam-incident-response",
+  "promo-agency-scan",
+  "promo-agency-enterprise",
+  "promo-plans-agency"
+ ],
+ "start_index": 0
+}
