@@ -1,9 +1,9 @@
 {
  "slug": "attestos",
- "press_enabled": false,
+ "press_enabled": true,
  "engage_enabled": true,
  "queue_live": false,
- "press_cadence_hours": 30,
+ "press_cadence_hours": 24,
  "engage_max_day": 6,
  "engage_min_gap_min": 90,
  "pixelfed_instance": "pixelfed.social",
@@ -13,5 +13,9 @@
   "The visitor browser solves a small proof-of-work check silently in the background.",
   "One server-side verification decides, so forms stay human-friendly."
  ],
- "hashtags": []
+ "hashtags": [],
+ "secret_prefixes": [
+  "AO",
+  "ATTESTOS"
+ ]
 }
