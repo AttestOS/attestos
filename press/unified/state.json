@@ -1,5 +1,5 @@
 {
- "press_pointer": 1,
+ "press_pointer": 2,
  "buffer_channels": {
   "mastodon": "6aef6eaae29c69a171977373",
   "pinterest": "6aef6e78e29c69a171976f1b"
@@ -40,7 +40,10 @@
   "whop:whoppost:20270101": "2027-01-01T02:01:15Z",
   "bluesky:reply:at://did:plc:yjbupwhjk5kigvoyhponj3fq/app.bsky.feed.post/3n5zwylshcc2a": "2027-01-01T10:04:54Z",
   "bluesky:followback:did:plc:vyk2lizmdudfwgjv4zrdwsf3": "2027-01-01T10:04:54Z",
-  "bluesky:reply:at://did:plc:zuhcfpfellakmx4yxvnambco/app.bsky.feed.post/3n5zbkojzfk2s": "2027-01-01T10:04:55Z"
+  "bluesky:reply:at://did:plc:zuhcfpfellakmx4yxvnambco/app.bsky.feed.post/3n5zbkojzfk2s": "2027-01-01T10:04:55Z",
+  "bluesky:reply:at://did:plc:tsu2rajyniioglgynacx7xzy/app.bsky.feed.post/3n62sjdmktk2x": "2027-01-01T18:26:34Z",
+  "bluesky:reply:at://did:plc:zuhcfpfellakmx4yxvnambco/app.bsky.feed.post/3n62d5trp7s23": "2027-01-01T18:26:34Z",
+  "bluesky:reply:at://did:plc:3iltugf5ocp757s6mt3grnmz/app.bsky.feed.post/3n622hkq47x2t": "2027-01-01T18:26:35Z"
  },
  "interact_attempts": {},
  "whop_own_posts": [
