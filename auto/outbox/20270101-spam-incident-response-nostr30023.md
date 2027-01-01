@@ -1,0 +1,30 @@
+# When a client site gets flooded with spam
+
+channel: nostr30023
+kind: longform
+
+When a client site gets flooded with spam, the first step is to remain calm and assess the situation. Spam incidents can be overwhelming, especially if the site is critical to the client's business. When a form is hammered with automated submissions, it is essential to understand that this is not a personal attack on the client or the agency, but rather an opportunistic exploit by automated scripts. The key is to respond quickly and methodically to minimize the impact and prevent future incidents. This involves a series of steps, from confirming the automated nature of the spam to cleaning up and informing the client of the changes made.
+
+## Confirming Automated Spam
+Confirming that the spam is automated is the first step in responding to a spam incident. This involves analyzing the form submissions to identify patterns that are indicative of automated scripts. Such patterns may include multiple submissions from the same IP address within a short period, submissions with similar or identical content, or submissions that occur at regular intervals. By identifying these patterns, it is possible to distinguish between legitimate user submissions and automated spam. This distinction is crucial in determining the appropriate response to the spam incident.
+
+## Raising Difficulty or Closing the Form
+Once it is confirmed that the spam is automated, the next step is to raise the difficulty of submitting the form or closing it briefly. Raising the difficulty may involve implementing additional verification steps, such as proof-of-work challenges or server-side verification. These measures increase the computational resources required to submit the form, making it more difficult for automated scripts to succeed. Closing the form briefly may be necessary if the spam is overwhelming and immediate action is required to prevent further exploitation. This temporary measure can provide time to implement more permanent solutions.
+
+## Server-Side Verification
+Server-side verification is a critical component of spam prevention. It involves verifying the submission on the server-side to ensure that it conforms to expected patterns. This verification can include checks for valid user input, proper formatting, and compliance with business rules. By enforcing server-side verification on every form, it is possible to prevent automated scripts from submitting spam, even if they are able to bypass client-side verification measures. This approach provides an additional layer of security and helps to prevent spam incidents.
+
+## Key Handover and Domain Allowlists
+Key handover and domain allowlists are important considerations in spam prevention. Key handover refers to the process of transferring control of a form or site from one entity to another. This process must be done securely to prevent unauthorized access. Domain allowlists, on the other hand, involve specifying the domains that are allowed to submit forms. By restricting submissions to trusted domains, it is possible to prevent spam from unauthorized sources. These measures help to prevent spam incidents by controlling access to forms and sites.
+
+## Accessibility of Puzzles
+The accessibility of puzzles is an important consideration in spam prevention. Puzzles, such as CAPTCHAs, are often used to verify that a submission is coming from a human. However, these puzzles can be inaccessible to users with disabilities, which can lead to frustration and exclusion. It is essential to ensure that any puzzle or verification measure used is accessible to all users, regardless of their abilities. This can involve providing alternative verification methods or using puzzles that are designed to be accessible. By prioritizing accessibility, it is possible to prevent spam while also ensuring that all users can access and use the site.
+
+## Monitoring Verify Failures
+Monitoring verify failures is an essential part of spam incident response. Verify failures occur when a submission fails to meet the expected verification criteria. By monitoring these failures, it is possible to identify potential spam incidents early and take corrective action. This may involve analyzing the failure patterns to identify common characteristics or anomalies. By responding quickly to verify failures, it is possible to prevent spam incidents from escalating and minimize their impact.
+
+## Cleaning Up and Informing the Client
+Cleaning up and informing the client are critical steps in responding to a spam incident. Once the incident has been contained, it is essential to clean up any spam submissions and restore the site to its normal state. This may involve removing spam content, resetting form settings, and verifying that all security measures are in place. Informing the client of the changes made and the measures taken to prevent future incidents is also crucial. This involves providing a clear explanation of the incident, the response taken, and any recommendations for future improvements. By keeping the client informed, it is possible to maintain trust and ensure that the site remains secure.
+
+## Keeping the Alert that Would Have Caught it Earlier
+Finally, keeping the alert that would have caught the spam incident earlier is essential in preventing future incidents. This involves analyzing the incident to identify any weaknesses or vulnerabilities that may have contributed to the spam. By addressing these weaknesses and implementing additional security measures, it is possible to prevent similar incidents from occurring in the future. This may involve implementing more robust verification measures, improving monitoring and alerting systems, or providing additional training to users. By taking a proactive approach to security, it is possible to minimize the risk of spam incidents and ensure that the site remains secure and reliable. The key is to learn from the incident and use that knowledge to improve security measures and prevent future incidents.
