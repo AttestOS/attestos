@@ -8,10 +8,10 @@
    "board": "6aef6e897f33e75b2a0589a9",
    "link": "https://attestos-edge.proofhand.workers.dev",
    "image_url": "https://cdn.jsdelivr.net/gh/AttestOS/attestos@main/press/unified/cards/attestos-d8e23904b4cb.png",
-   "due": "2027-01-02T07:13:00Z",
-   "attempts": 2,
+   "due": "2027-01-02T14:38:41Z",
+   "attempts": 0,
    "last_error": "InvalidInputError: Board not found for this channel",
-   "parked_until": ""
+   "parked_until": "2027-01-03T14:23:42Z"
   },
   {
    "id": "pin-login-stuffing",
@@ -22,9 +22,9 @@
    "link": "https://attestos-edge.proofhand.workers.dev",
    "image_url": "https://cdn.jsdelivr.net/gh/AttestOS/attestos@main/press/unified/cards/attestos-fb588ed323ae.png",
    "due": "2027-01-02T20:35:40Z",
-   "attempts": 2,
+   "attempts": 0,
    "last_error": "InvalidInputError: Board not found for this channel",
-   "parked_until": ""
+   "parked_until": "2027-01-03T14:23:42Z"
   },
   {
    "id": "pin-checkout-puzzle-cost",
@@ -35,9 +35,9 @@
    "link": "https://attestos-edge.proofhand.workers.dev",
    "image_url": "https://cdn.jsdelivr.net/gh/AttestOS/attestos@main/press/unified/cards/attestos-d6093231c7ca.png",
    "due": "2027-01-03T20:35:40Z",
-   "attempts": 2,
+   "attempts": 0,
    "last_error": "InvalidInputError: Board not found for this channel",
-   "parked_until": ""
+   "parked_until": "2027-01-03T14:23:42Z"
   },
   {
    "id": "pin-verify-on-server",
@@ -48,9 +48,9 @@
    "link": "https://attestos-edge.proofhand.workers.dev",
    "image_url": "https://cdn.jsdelivr.net/gh/AttestOS/attestos@main/press/unified/cards/attestos-abf567cfd2b0.png",
    "due": "2027-01-04T20:35:40Z",
-   "attempts": 2,
+   "attempts": 0,
    "last_error": "InvalidInputError: Board not found for this channel",
-   "parked_until": ""
+   "parked_until": "2027-01-03T14:23:42Z"
   },
   {
    "id": "pin-token-single-use",
@@ -61,9 +61,9 @@
    "link": "https://attestos-edge.proofhand.workers.dev",
    "image_url": "https://cdn.jsdelivr.net/gh/AttestOS/attestos@main/press/unified/cards/attestos-38b6d0231e9e.png",
    "due": "2027-01-05T20:35:40Z",
-   "attempts": 2,
+   "attempts": 0,
    "last_error": "InvalidInputError: Board not found for this channel",
-   "parked_until": ""
+   "parked_until": "2027-01-03T14:23:42Z"
   },
   {
    "id": "pin-fake-account-signals",
@@ -74,9 +74,9 @@
    "link": "https://attestos-edge.proofhand.workers.dev",
    "image_url": "https://cdn.jsdelivr.net/gh/AttestOS/attestos@main/press/unified/cards/attestos-786eae427141.png",
    "due": "2027-01-06T20:35:40Z",
-   "attempts": 2,
+   "attempts": 0,
    "last_error": "InvalidInputError: Board not found for this channel",
-   "parked_until": ""
+   "parked_until": "2027-01-03T14:23:43Z"
   },
   {
    "id": "pin-headless-browsers",
@@ -87,9 +87,9 @@
    "link": "https://attestos-edge.proofhand.workers.dev",
    "image_url": "https://cdn.jsdelivr.net/gh/AttestOS/attestos@main/press/unified/cards/attestos-0ea4df79f39d.png",
    "due": "2027-01-07T20:35:40Z",
-   "attempts": 2,
+   "attempts": 0,
    "last_error": "InvalidInputError: Board not found for this channel",
-   "parked_until": ""
+   "parked_until": "2027-01-03T14:23:43Z"
   },
   {
    "id": "pin-gift-card-abuse",
@@ -100,9 +100,9 @@
    "link": "https://attestos-edge.proofhand.workers.dev",
    "image_url": "https://cdn.jsdelivr.net/gh/AttestOS/attestos@main/press/unified/cards/attestos-218d5c756cb0.png",
    "due": "2027-01-08T20:35:40Z",
-   "attempts": 2,
+   "attempts": 0,
    "last_error": "InvalidInputError: Board not found for this channel",
-   "parked_until": ""
+   "parked_until": "2027-01-03T14:23:43Z"
   },
   {
    "id": "pin-store-abuse-map",
@@ -113,9 +113,9 @@
    "link": "https://attestos-edge.proofhand.workers.dev",
    "image_url": "https://cdn.jsdelivr.net/gh/AttestOS/attestos@main/press/unified/cards/attestos-a221956312e2.png",
    "due": "2027-01-09T20:35:40Z",
-   "attempts": 2,
+   "attempts": 0,
    "last_error": "InvalidInputError: Board not found for this channel",
-   "parked_until": ""
+   "parked_until": "2027-01-03T14:23:43Z"
   },
   {
    "id": "pin-replace-captcha-checklist",
@@ -126,9 +126,9 @@
    "link": "https://attestos-edge.proofhand.workers.dev",
    "image_url": "https://cdn.jsdelivr.net/gh/AttestOS/attestos@main/press/unified/cards/attestos-4caf08b5e28c.png",
    "due": "2027-01-10T20:35:40Z",
-   "attempts": 2,
+   "attempts": 0,
    "last_error": "InvalidInputError: Board not found for this channel",
-   "parked_until": ""
+   "parked_until": "2027-01-03T14:23:43Z"
   },
   {
    "id": "pin-promo-store-scan",
@@ -139,9 +139,9 @@
    "link": "https://attestos-edge.proofhand.workers.dev",
    "image_url": "https://cdn.jsdelivr.net/gh/AttestOS/attestos@main/press/unified/cards/attestos-0e2963882361.png",
    "due": "2027-01-11T20:35:40Z",
-   "attempts": 2,
+   "attempts": 0,
    "last_error": "InvalidInputError: Board not found for this channel",
-   "parked_until": ""
+   "parked_until": "2027-01-03T14:23:44Z"
   },
   {
    "id": "pin-promo-store-free-plan",
@@ -152,9 +152,9 @@
    "link": "https://attestos-edge.proofhand.workers.dev",
    "image_url": "https://cdn.jsdelivr.net/gh/AttestOS/attestos@main/press/unified/cards/attestos-2fe43d44b600.png",
    "due": "2027-01-12T20:35:40Z",
-   "attempts": 2,
+   "attempts": 0,
    "last_error": "InvalidInputError: Board not found for this channel",
-   "parked_until": ""
+   "parked_until": "2027-01-03T14:23:44Z"
   }
  ]
 }
